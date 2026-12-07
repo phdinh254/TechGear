@@ -1,32 +1,43 @@
 /* =========================================================
    TechGear design tokens
-   Navy (nhận diện) + Electric Blue (điểm nhấn), nền sáng chủ đạo,
-   khối lớn dùng nền tối để tạo tương phản.
+   Bảng màu đơn sắc: Trắng ngà #FEFCFA (nền chính) · Đen #010002 (chủ đạo).
+   Tên biến --blue-* / --accent-* được giữ để không phải đổi toàn bộ CSS:
+   --blue-* là thang màu CHỦ ĐẠO (đen → xám ấm nhạt), --accent-* là thang
+   NHẤN trung tính ấm (be/xám ngà). Đỏ --sale chỉ dùng cho giá giảm (chức năng).
    ========================================================= */
 :root {
-  /* Màu thương hiệu */
-  --navy-950: #070d1a;
-  --navy-900: #0b1324;
-  --navy-800: #111c33;
-  --navy-700: #1a2744;
-  --navy-600: #26365a;
-  --blue-600: #1f56e0;
-  --blue-500: #2f6bff;   /* Electric Blue – CTA & điểm nhấn */
-  --blue-400: #5b8cff;
-  --blue-100: #e7eeff;
-  --blue-50: #f2f6ff;
-  --cyan-400: #38d6f5;   /* dùng rất tiết chế: ánh sáng trên nền tối */
+  /* Vùng tối (footer, thanh thông báo, ô nổi bật) */
+  --navy-950: #010002;
+  --navy-900: #0d0b0c;
+  --navy-800: #1a1718;
+  --navy-700: #2a2627;
+  --navy-600: #3b3637;
+  /* Chủ đạo: đen #010002 – CTA, liên kết, trạng thái chọn */
+  --blue-700: #000000;
+  --blue-600: #2a2627;   /* hover của nút đen */
+  --blue-500: #010002;
+  --blue-400: #4a4446;
+  --blue-100: #ece7e1;
+  --blue-50: #f5f1ec;
+  --blue-rgb: 1, 0, 2;
+  /* Nhấn: be ấm đi cùng nền trắng ngà */
+  --accent-700: #5c534c;  /* chữ nhấn trên nền sáng (tương phản ≥ 4.5:1) */
+  --accent-600: #cfc5ba;
+  --accent-500: #e3dbd1;  /* nền nhãn / điểm nhấn, đi với chữ --ink */
+  --accent-100: #efe9e2;
+  --accent-50: #f8f4ef;
+  --accent-rgb: 207, 197, 186;
 
-  /* Trung tính */
-  --ink: #0b1220;        /* tiêu đề */
-  --text: #2a3346;       /* nội dung */
-  --muted: #667085;
-  --subtle: #98a2b3;
-  --line: #e7eaf0;
-  --line-strong: #d5dae3;
-  --bg: #f6f7f9;
+  /* Trung tính (ấm, khớp nền trắng ngà) */
+  --ink: #010002;        /* tiêu đề */
+  --text: #2b2728;       /* nội dung */
+  --muted: #6d6662;
+  --subtle: #a39c97;
+  --line: #ebe6e0;
+  --line-strong: #dad3cc;
+  --bg: #fefcfa;         /* Trắng ngà – nền chính */
   --surface: #ffffff;
-  --surface-2: #f1f3f6;  /* nền khung ảnh sản phẩm */
+  --surface-2: #f5f1ec;  /* nền khung ảnh sản phẩm, vùng phụ */
 
   /* Trạng thái */
   --sale: #e5484d;
@@ -83,7 +94,7 @@
   --shadow-sm: 0 2px 8px rgba(11, 18, 32, 0.06);
   --shadow-md: 0 12px 32px -12px rgba(11, 18, 32, 0.18);
   --shadow-lg: 0 28px 60px -24px rgba(11, 18, 32, 0.28);
-  --ring: 0 0 0 3px rgba(47, 107, 255, 0.25);
+  --ring: 0 0 0 3px rgba(var(--blue-rgb), 0.25);
 
   /* Chuyển động */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);

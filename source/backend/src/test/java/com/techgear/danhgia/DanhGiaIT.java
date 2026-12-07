@@ -11,6 +11,9 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 
+import java.util.List;
+
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.containsInAnyOrder;
 import static org.hamcrest.Matchers.hasSize;
@@ -171,5 +174,44 @@ class DanhGiaIT extends KiemThuTichHop {
         mvc.perform(get("/api/san-pham/" + slugA + "/danh-gia"))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.thongBao").value("Không tìm thấy sản phẩm"));
+    }
+
+    @Test
+    void noiBatChiDanhGiaDaDuyetTuBonSaoCoNoiDung() throws Exception {
+        String khac = dangKy("Phạm Minh Đức");
+        String[] dons = {datHang(token, btA), datHang(token, btA), datHang(khac, btA), datHang(khac, btB),
+                datHang(token, btB)};
+        for (String ma : dons) {
+            hoanThanh(ma);
+        }
+        String hauTo = TaoDuLieuSanPham.hauTo();
+        vietDanhGia(token, dons[0], spA, 5, "Hay-" + hauTo).andExpect(status().isCreated());
+        vietDanhGia(token, dons[1], spA, 4, null).andExpect(status().isCreated());        // không nội dung
+        vietDanhGia(khac, dons[2], spA, 3, "Tam-" + hauTo).andExpect(status().isCreated()); // dưới 4 sao
+        vietDanhGia(khac, dons[3], spB, 4, "Tot-" + hauTo).andExpect(status().isCreated());
+        vietDanhGia(token, dons[4], spB, 5, "Cho-" + hauTo).andExpect(status().isCreated()); // để chờ duyệt
+        jdbc.update("UPDATE danh_gia SET trang_thai = 'da_duyet' WHERE san_pham_id IN (?, ?) AND NOT (noi_dung <=> ?)",
+                spA, spB, "Cho-" + hauTo);
+        // đánh giá của spB mới hơn
+        jdbc.update("UPDATE danh_gia SET created_at = created_at + INTERVAL 1 MINUTE WHERE san_pham_id = ?", spB);
+
+        String json = mvc.perform(get("/api/danh-gia/noi-bat").param("kichThuoc", "12"))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+        List<String> noiDungs = JsonPath.read(json, "$[?(@.noiDung =~ /.*-%s/)].noiDung".formatted(hauTo));
+        assertThat(noiDungs).containsExactly("Tot-" + hauTo, "Hay-" + hauTo);
+        List<String> nguoiViet = JsonPath.read(json, "$[?(@.noiDung == 'Tot-%s')].hoTen".formatted(hauTo));
+        assertThat(nguoiViet).containsExactly("Phạm Minh Đức");
+        List<String> slugs = JsonPath.read(json, "$[?(@.noiDung == 'Hay-%s')].slugSanPham".formatted(hauTo));
+        assertThat(slugs).containsExactly(tao.slugSanPham(spA));
+
+        // sản phẩm ẩn thì đánh giá của nó không còn ở trang chủ
+        tao.sua("UPDATE san_pham SET hien_thi = FALSE WHERE id = ?", spB);
+        json = mvc.perform(get("/api/danh-gia/noi-bat").param("kichThuoc", "12"))
+                .andReturn().getResponse().getContentAsString();
+        assertThat(JsonPath.<List<String>>read(json, "$[?(@.noiDung =~ /.*-%s/)].noiDung".formatted(hauTo)))
+                .containsExactly("Hay-" + hauTo);
+
+        mvc.perform(get("/api/danh-gia/noi-bat").param("kichThuoc", "13"))
+                .andExpect(status().isBadRequest());
     }
 }

@@ -1,7 +1,8 @@
 import axiosClient from './axiosClient';
 
 const paymentApi = {
-  /** Tạo link thanh toán PayOS cho đơn, trả { duongDan, orderCode, maDonHang, tongTien, hetHan }. */
+  /** Tạo link thanh toán PayOS cho đơn, trả { duongDan, orderCode, maDonHang, tongTien, hetHan, qr, giaLap }
+   *  (qr: { maQr, maNganHang, soTaiKhoan, tenTaiKhoan, noiDung } để tự vẽ mã VietQR, có thể null). */
   taoLink: (maDonHang) => axiosClient.post(`/thanh-toan/payos/${maDonHang}`),
   /** Kết quả giao dịch: orderCode (PayOS gắn vào URL) + mã đơn (trong đường dẫn trả về); backend tự hỏi lại PayOS. */
   ketQua: (orderCode, ma) => axiosClient.get('/thanh-toan/payos/ket-qua', { params: { orderCode, ma } }),

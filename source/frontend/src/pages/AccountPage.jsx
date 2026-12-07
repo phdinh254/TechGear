@@ -5,6 +5,7 @@ import { layThongBaoLoi } from '../api/axiosClient';
 import AccountShell, { Avatar } from '../components/AccountShell.jsx';
 import ErrorMessage from '../components/ErrorMessage.jsx';
 import EmptyState from '../components/ui/EmptyState.jsx';
+import AddressPicker from '../components/ui/AddressPicker.jsx';
 import Icon from '../components/ui/Icon.jsx';
 import PasswordInput from '../components/ui/PasswordInput.jsx';
 import { SkeletonBlock } from '../components/ui/Skeleton.jsx';
@@ -190,8 +191,7 @@ function SoDiaChi() {
           <div className="form-grid">
             <label className="field">Tên người nhận<input required maxLength="100" value={form.tenNguoiNhan} onChange={doi('tenNguoiNhan')} /></label>
             <label className="field">Số điện thoại<input required type="tel" pattern="0[0-9]{9}" title="10 chữ số, bắt đầu bằng 0" value={form.soDienThoai} onChange={doi('soDienThoai')} /></label>
-            <label className="field">Tỉnh / thành phố<input required maxLength="100" value={form.tinhThanh} onChange={doi('tinhThanh')} /></label>
-            <label className="field">Phường / xã<input required maxLength="100" value={form.phuongXa} onChange={doi('phuongXa')} /></label>
+            <AddressPicker tinhThanh={form.tinhThanh} phuongXa={form.phuongXa} onChange={(dc) => setForm((f) => ({ ...f, ...dc }))} />
             <label className="field span-2">Địa chỉ chi tiết<input required maxLength="255" value={form.diaChiChiTiet} onChange={doi('diaChiChiTiet')} /></label>
           </div>
           <label className="checkbox-label"><input type="checkbox" checked={form.laMacDinh} onChange={(e) => setForm({ ...form, laMacDinh: e.target.checked })} /> Đặt làm địa chỉ mặc định</label>

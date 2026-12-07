@@ -7,7 +7,15 @@ public interface PayOsClient {
     record YeuCauLink(long orderCode, long amount, String description, String returnUrl, String cancelUrl, long expiredAt) {
     }
 
-    record LinkThanhToan(String checkoutUrl, String paymentLinkId) {
+    /**
+     * Link vừa tạo. {@code qrCode} là chuỗi VietQR (EMVCo) để tự vẽ mã QR; {@code bin} là mã ngân hàng (Napas) của tài khoản
+     * nhận; {@code description} là nội dung chuyển khoản PayOS dùng để đối soát. Các trường QR có thể null.
+     */
+    record LinkThanhToan(String checkoutUrl, String paymentLinkId, String qrCode, String bin, String accountNumber,
+                         String accountName, String description) {
+        LinkThanhToan(String checkoutUrl, String paymentLinkId) {
+            this(checkoutUrl, paymentLinkId, null, null, null, null, null);
+        }
     }
 
     /** {@code status}: PENDING | PROCESSING | PAID | CANCELLED | EXPIRED. */

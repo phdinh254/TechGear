@@ -17,6 +17,7 @@ const SAP_XEP = [
   { giaTri: 'pho_bien', nhan: 'Phổ biến' },
   { giaTri: 'gia_tang', nhan: 'Giá thấp đến cao' },
   { giaTri: 'gia_giam', nhan: 'Giá cao đến thấp' },
+  { giaTri: 'giam_gia', nhan: 'Giảm giá nhiều nhất' },
 ];
 
 const MUC_GIA = [
@@ -191,17 +192,21 @@ export default function ProductListPage() {
 
   const { danhMuc, cha } = timDanhMuc(danhMucs, thamSo.danhMuc);
   const thuongHieu = thuongHieus.find((th) => th.slug === thamSo.thuongHieu);
-  const tieuDe = thamSo.tuKhoa ? `Kết quả cho "${thamSo.tuKhoa}"` : danhMuc?.ten || thuongHieu?.ten || 'Tất cả sản phẩm';
+  const khuyenMai = thamSo.khuyenMai === 'true';
+  const tieuDe = thamSo.tuKhoa ? `Kết quả cho "${thamSo.tuKhoa}"`
+    : danhMuc?.ten || thuongHieu?.ten || (khuyenMai ? 'Sản phẩm khuyến mãi' : 'Tất cả sản phẩm');
 
   const breadcrumb = [{ nhan: 'Sản phẩm', to: '/san-pham' }];
   if (cha) breadcrumb.push({ nhan: cha.ten, to: `/san-pham?danhMuc=${cha.slug}` });
   if (danhMuc) breadcrumb.push({ nhan: danhMuc.ten });
   else if (thamSo.tuKhoa) breadcrumb.push({ nhan: 'Tìm kiếm' });
+  else if (khuyenMai) breadcrumb.push({ nhan: 'Khuyến mãi' });
 
   const dangLoc = [];
   if (thamSo.tuKhoa) dangLoc.push({ khoa: 'tuKhoa', nhan: `"${thamSo.tuKhoa}"` });
   if (danhMuc) dangLoc.push({ khoa: 'danhMuc', nhan: danhMuc.ten });
   if (thuongHieu) dangLoc.push({ khoa: 'thuongHieu', nhan: thuongHieu.ten });
+  if (khuyenMai) dangLoc.push({ khoa: 'khuyenMai', nhan: 'Đang giảm giá' });
   if (thamSo.giaTu || thamSo.giaDen) {
     const nhan = thamSo.giaTu && thamSo.giaDen
       ? `${formatTien(thamSo.giaTu)} – ${formatTien(thamSo.giaDen)}`

@@ -28,11 +28,12 @@ class SanPhamController {
             @RequestParam(required = false) @Size(max = 20, message = "Chọn tối đa 20 thương hiệu") List<String> thuongHieu,
             @RequestParam(required = false) @PositiveOrZero(message = "Giá từ không được âm") Long giaTu,
             @RequestParam(required = false) @PositiveOrZero(message = "Giá đến không được âm") Long giaDen,
+            @RequestParam(defaultValue = "false") boolean khuyenMai,
             @RequestParam(defaultValue = "moi_nhat") SapXep sapXep,
             @RequestParam(defaultValue = "0") @Min(value = 0, message = "Trang phải từ 0 trở lên") int trang,
             @RequestParam(defaultValue = "12") @Min(value = 1, message = "Kích thước trang từ 1 đến 48")
             @Max(value = 48, message = "Kích thước trang từ 1 đến 48") int kichThuoc) {
-        return sanPhamService.tim(tuKhoa, danhMuc, thuongHieu, giaTu, giaDen, sapXep, trang, kichThuoc);
+        return sanPhamService.tim(tuKhoa, danhMuc, thuongHieu, giaTu, giaDen, khuyenMai, sapXep, trang, kichThuoc);
     }
 
     @GetMapping("/noi-bat")

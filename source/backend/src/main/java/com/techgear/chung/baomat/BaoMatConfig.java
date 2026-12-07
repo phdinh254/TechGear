@@ -55,6 +55,7 @@ public class BaoMatConfig {
     static final String[] CONG_KHAI_GET = {
             "/uploads/**", "/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**",
             "/api/danh-muc", "/api/thuong-hieu", "/api/san-pham", "/api/san-pham/**", "/api/banner", "/api/cai-dat",
+            "/api/danh-gia/noi-bat",
             "/api/thanh-toan/payos/ket-qua"
     };
     /** POST không cần đăng nhập. */

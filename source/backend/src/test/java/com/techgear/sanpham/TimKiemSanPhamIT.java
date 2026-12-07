@@ -211,4 +211,28 @@ class TimKiemSanPhamIT extends KiemThuTichHop {
                 .andExpect(jsonPath("$[0].ten").value("Nổi bật 8"))
                 .andExpect(jsonPath("$[7].ten").value("Nổi bật 1"));
     }
+
+    @Test
+    void locKhuyenMaiXepTheoPhanTramGiam() throws Exception {
+        long giam10 = tao.sanPham("Giảm 10%", "giam-10-" + TaoDuLieuSanPham.hauTo(), danhMuc, null);
+        tao.bienThe(giam10, "G10-" + TaoDuLieuSanPham.hauTo(), 900_000, 1_000_000L, 5);
+        long giam50 = tao.sanPham("Giảm 50%", "giam-50-" + TaoDuLieuSanPham.hauTo(), danhMuc, null);
+        tao.bienThe(giam50, "G50-" + TaoDuLieuSanPham.hauTo(), 100_000, 200_000L, 5);
+        long giam25 = tao.sanPham("Giảm 25%", "giam-25-" + TaoDuLieuSanPham.hauTo(), danhMuc, null);
+        tao.bienThe(giam25, "G25-" + TaoDuLieuSanPham.hauTo(), 300_000, 400_000L, 5);
+        tao.sanPhamCoBan("Không giảm", danhMuc, null, 500_000);
+        long bangGia = tao.sanPham("Giá gốc bằng giá bán", "bang-gia-" + TaoDuLieuSanPham.hauTo(), danhMuc, null);
+        tao.bienThe(bangGia, "BG-" + TaoDuLieuSanPham.hauTo(), 700_000, 700_000L, 5);
+
+        mvc.perform(get("/api/san-pham").param("danhMuc", slugDanhMuc).param("khuyenMai", "true")
+                        .param("sapXep", "giam_gia"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.tongSoPhanTu").value(3))
+                .andExpect(jsonPath("$.noiDung[*].ten", contains("Giảm 50%", "Giảm 25%", "Giảm 10%")));
+        // không bật khuyenMai: vẫn đủ 5 sản phẩm, sắp xếp giam_gia đẩy sản phẩm không giảm xuống cuối
+        mvc.perform(get("/api/san-pham").param("danhMuc", slugDanhMuc).param("sapXep", "giam_gia"))
+                .andExpect(jsonPath("$.tongSoPhanTu").value(5))
+                .andExpect(jsonPath("$.noiDung[0].ten").value("Giảm 50%"))
+                .andExpect(jsonPath("$.noiDung[3].ten").value("Giá gốc bằng giá bán"));
+    }
 }

@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  chonGiaoDienKetQua, chonHanhDongKhiMo, coTheThanhToanNgay, dinhDangDongHo, giayConLai, HAN_THANH_TOAN_PHUT, laLinkNhung,
-  nhanPhuongThuc,
+  chonGiaoDienKetQua, chonHanhDongKhiMo, coTheThanhToanNgay, dinhDangDongHo, giayConLai, HAN_THANH_TOAN_PHUT,
+  nhanPhuongThuc, tenNganHang,
 } from './thanhToan.js';
 
 const bayGio = Date.parse('2026-11-23T10:00:00+07:00');
@@ -45,16 +45,6 @@ test('chọn giao diện trang kết quả theo giao dịch và đơn', () => {
 
 // ---- Trang thanh toán nhúng PayOS ----
 
-test('laLinkNhung: chỉ nhận link thanh toán pay.payos.vn/web/<32 hex>', () => {
-  assert.equal(laLinkNhung(`https://pay.payos.vn/web/${'a'.repeat(32)}`), true);
-  assert.equal(laLinkNhung(`https://pay.payos.vn/web/${'A1'.repeat(16)}/`), true);
-  assert.equal(laLinkNhung('https://pay.payos.vn/web/gia-lap-1'), false);
-  assert.equal(laLinkNhung('http://localhost:5173/thanh-toan/ket-qua/X?orderCode=1&status=PAID&gia_lap=1'), false);
-  assert.equal(laLinkNhung(`https://evil.vn/web/${'a'.repeat(32)}`), false);
-  assert.equal(laLinkNhung(''), false);
-  assert.equal(laLinkNhung(undefined), false);
-});
-
 test('giayConLai: số giây tới hạn, không âm', () => {
   const luc = Date.parse('2026-11-23T10:00:00+07:00');
   assert.equal(giayConLai('2026-11-23T10:30:00+07:00', luc), 1800);
@@ -76,4 +66,11 @@ test('chonHanhDongKhiMo: dùng lại link còn chờ, sang kết quả khi đã 
   assert.equal(chonHanhDongKhiMo(daNho, { hopLe: true, trangThai: 'that_bai' }), 'tao_moi');
   assert.equal(chonHanhDongKhiMo(daNho, { hopLe: false }), 'tao_moi');
   assert.equal(chonHanhDongKhiMo(daNho, null), 'tao_moi');
+});
+
+test('tenNganHang: tên theo mã BIN Napas, không biết thì hiện mã', () => {
+  assert.equal(tenNganHang('970422'), 'MB Bank (Quân Đội)');
+  assert.equal(tenNganHang(970436), 'Vietcombank');
+  assert.equal(tenNganHang('999999'), 'Mã ngân hàng 999999');
+  assert.equal(tenNganHang(null), 'Ngân hàng nhận');
 });

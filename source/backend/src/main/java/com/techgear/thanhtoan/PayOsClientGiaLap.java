@@ -16,7 +16,9 @@ class PayOsClientGiaLap implements PayOsClient {
 
     @Override
     public LinkThanhToan taoLink(YeuCauLink yc) {
-        return new LinkThanhToan(yc.returnUrl() + "?orderCode=" + yc.orderCode() + "&status=PAID&gia_lap=1", "gia-lap-" + yc.orderCode());
+        // QR mẫu (không phải tài khoản thật) để xem được trang thanh toán ở máy cá nhân; link dẫn về trang kết quả như đã trả
+        return new LinkThanhToan(yc.returnUrl() + "?orderCode=" + yc.orderCode() + "&status=PAID&gia_lap=1", "gia-lap-" + yc.orderCode(),
+                "TECHGEAR-GIA-LAP|" + yc.orderCode() + "|" + yc.amount(), "970422", "0000000000", "TECHGEAR GIA LAP", yc.description());
     }
 
     @Override

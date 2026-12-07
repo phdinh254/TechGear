@@ -42,7 +42,12 @@ public class ThanhToanService {
     }
 
     /** Link vừa tạo kèm tóm tắt cho trang thanh toán (khách vãng lai không xem được chi tiết đơn). */
-    public record LinkThanhToan(String duongDan, long orderCode, String maDonHang, long tongTien, OffsetDateTime hetHan) {
+    public record LinkThanhToan(String duongDan, long orderCode, String maDonHang, long tongTien, OffsetDateTime hetHan,
+                                ThongTinQr qr, boolean giaLap) {
+    }
+
+    /** Dữ liệu để trang thanh toán tự vẽ mã VietQR và hiện thông tin chuyển khoản; null khi PayOS không trả. */
+    public record ThongTinQr(String maQr, String maNganHang, String soTaiKhoan, String tenTaiKhoan, String noiDung) {
     }
 
     /** Mỗi lần gọi tạo một giao dịch mới: orderCode = id đơn × 100 + số lần thử (1–99). */
@@ -74,10 +79,12 @@ public class ThanhToanService {
         thanhToanRepository.themGiaoDich(don.id(), don.tongTien(), String.valueOf(orderCode));
         // Mã đơn (ngẫu nhiên) nằm trong đường dẫn trả về: trang kết quả phải có cả orderCode lẫn mã đơn, nên không dò được
         // orderCode (tuần tự) để lấy thông tin đơn
-        String duongDan = payOsClient.taoLink(new PayOsClient.YeuCauLink(orderCode, don.tongTien(), moTa(orderCode),
+        PayOsClient.LinkThanhToan link = payOsClient.taoLink(new PayOsClient.YeuCauLink(orderCode, don.tongTien(), moTa(orderCode),
                 payOs.returnUrl() + "/" + don.maDonHang(), payOs.cancelUrl() + "/" + don.maDonHang(),
-                hetHan.toEpochSecond())).checkoutUrl();
-        return new LinkThanhToan(duongDan, orderCode, don.maDonHang(), don.tongTien(), hetHan);
+                hetHan.toEpochSecond()));
+        ThongTinQr qr = link.qrCode() == null ? null : new ThongTinQr(link.qrCode(), link.bin(), link.accountNumber(),
+                link.accountName(), link.description() != null ? link.description() : moTa(orderCode));
+        return new LinkThanhToan(link.checkoutUrl(), orderCode, don.maDonHang(), don.tongTien(), hetHan, qr, payOs.dungGiaLap());
     }
 
     /** Webhook: chữ ký → giao dịch → số tiền → còn chờ → ghi. Dữ liệu không khớp thì bỏ qua (vẫn trả 200 cho PayOS). */

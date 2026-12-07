@@ -24,7 +24,8 @@ public class SanPhamService {
 
     @Transactional(readOnly = true)
     public PageResponse<SanPhamTomTat> tim(String tuKhoa, String danhMuc, List<String> thuongHieus, Long giaTu,
-                                           Long giaDen, SapXep sapXep, int trang, int kichThuoc) {
+                                           Long giaDen, boolean khuyenMai, SapXep sapXep, int trang,
+                                           int kichThuoc) {
         if (giaTu != null && giaDen != null && giaTu > giaDen) {
             throw ApiException.yeuCauKhongHopLe("Giá từ phải nhỏ hơn hoặc bằng giá đến");
         }
@@ -35,7 +36,8 @@ public class SanPhamService {
         String slugDanhMuc = danhMuc == null || danhMuc.isBlank() ? null : danhMuc.trim();
 
         SanPhamRepository.TrangKetQua kq = sanPhamRepository.tim(
-                new SanPhamRepository.DieuKien(tuKhoas, slugDanhMuc, slugs, giaTu, giaDen), sapXep, trang, kichThuoc);
+                new SanPhamRepository.DieuKien(tuKhoas, slugDanhMuc, slugs, giaTu, giaDen, khuyenMai), sapXep, trang,
+                kichThuoc);
         int tongSoTrang = (int) ((kq.tongSoPhanTu() + kichThuoc - 1) / kichThuoc);
         return new PageResponse<>(kq.noiDung(), trang, kichThuoc, kq.tongSoPhanTu(), tongSoTrang);
     }

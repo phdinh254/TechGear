@@ -61,7 +61,13 @@ class PayOsClientHttp implements PayOsClient {
             log.error("PayOS không trả checkoutUrl, orderCode {}", yc.orderCode());
             throw new ApiException(HttpStatus.BAD_GATEWAY, "Không tạo được liên kết thanh toán PayOS");
         }
-        return new LinkThanhToan(checkoutUrl, String.valueOf(ph.data().get("paymentLinkId")));
+        Map<String, Object> d = ph.data();
+        return new LinkThanhToan(checkoutUrl, String.valueOf(d.get("paymentLinkId")), chuoi(d.get("qrCode")), chuoi(d.get("bin")),
+                chuoi(d.get("accountNumber")), chuoi(d.get("accountName")), chuoi(d.get("description")));
+    }
+
+    private static String chuoi(Object o) {
+        return o == null || String.valueOf(o).isBlank() ? null : String.valueOf(o);
     }
 
     @Override

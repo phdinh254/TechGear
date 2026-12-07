@@ -37,4 +37,10 @@ public final class DanhGiaDto {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     public record CongKhai(Long id, String hoTen, int soSao, String noiDung, OffsetDateTime ngayTao) {
     }
+
+    /** Đánh giá hiển thị ở trang chủ, kèm sản phẩm được đánh giá. */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record NoiBat(Long id, String hoTen, int soSao, String noiDung, OffsetDateTime ngayTao,
+                         String tenSanPham, String slugSanPham, String anhSanPham) {
+    }
 }

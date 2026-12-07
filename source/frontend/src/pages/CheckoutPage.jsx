@@ -6,6 +6,7 @@ import { layThongBaoLoi } from '../api/axiosClient';
 import ErrorMessage from '../components/ErrorMessage.jsx';
 import Loading from '../components/Loading.jsx';
 import EmptyState from '../components/ui/EmptyState.jsx';
+import AddressPicker from '../components/ui/AddressPicker.jsx';
 import Icon from '../components/ui/Icon.jsx';
 import ProductMedia from '../components/ui/ProductMedia.jsx';
 import { SkeletonBlock } from '../components/ui/Skeleton.jsx';
@@ -241,8 +242,7 @@ export default function CheckoutPage() {
               </div>
             )}
             <div className="form-grid">
-              <label className="field">Tỉnh / thành phố<input required maxLength="100" autoComplete="address-level1" value={form.tinhThanh} onChange={doi('tinhThanh')} /></label>
-              <label className="field">Phường / xã<input required maxLength="100" autoComplete="address-level2" value={form.phuongXa} onChange={doi('phuongXa')} /></label>
+              <AddressPicker tinhThanh={form.tinhThanh} phuongXa={form.phuongXa} onChange={(dc) => setForm((f) => ({ ...f, ...dc }))} />
               <label className="field span-2">Địa chỉ chi tiết<input required maxLength="255" autoComplete="street-address" placeholder="Số nhà, tên đường" value={form.diaChiChiTiet} onChange={doi('diaChiChiTiet')} /></label>
               <label className="field span-2"><span>Ghi chú <span className="field-hint">(không bắt buộc)</span></span><textarea maxLength="500" rows="3" placeholder="Ví dụ: giao giờ hành chính" value={form.ghiChu} onChange={doi('ghiChu')} /></label>
             </div>

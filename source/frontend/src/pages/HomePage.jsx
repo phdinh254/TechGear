@@ -1,77 +1,178 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import catalogApi from '../api/catalogApi';
 import storeApi from '../api/storeApi';
 import { layThongBaoLoi } from '../api/axiosClient';
 import ProductCarousel from '../components/ProductCarousel.jsx';
+import ProductCard from '../components/ProductCard.jsx';
 import ErrorMessage from '../components/ErrorMessage.jsx';
 import Icon, { iconTheoSlug } from '../components/ui/Icon.jsx';
-import Price from '../components/ui/Price.jsx';
+import Price, { phanTramGiam } from '../components/ui/Price.jsx';
+import Stars from '../components/ui/Stars.jsx';
 import ProductMedia from '../components/ui/ProductMedia.jsx';
 import Reveal from '../components/ui/Reveal.jsx';
-import { SkeletonBlock } from '../components/ui/Skeleton.jsx';
+import { ProductCardSkeleton, SkeletonBlock } from '../components/ui/Skeleton.jsx';
+import useCaiDat from '../hooks/useCaiDat.js';
 import { useDanhMuc, useThuongHieu } from '../hooks/useCatalog.js';
-import { duongDanAnh } from '../utils/format';
+import { duongDanAnh, formatTien } from '../utils/format';
 
-function Hero({ noiBat, dangTai }) {
+const LINK_KHUYEN_MAI = '/san-pham?khuyenMai=true&sapXep=giam_gia';
+const SO_SP_KHUYEN_MAI = 8;
+const SO_SP_MOI_NHAT = 10;
+
+const THOI_GIAN_TRUOT = 6000;
+const GIAO_DIEN_SLIDE = ['slide-blue', 'slide-pink', 'slide-sky', 'slide-ink'];
+
+/** Một banner phụ bên phải hero: một sản phẩm tiêu biểu cho nhóm (khuyến mãi / mới về). */
+function HeroTile({ sp, nhan, tieuDe, to, kieu }) {
+  return (
+    <Link to={to} className={`hero-tile hero-tile-${kieu}`}>
+      <div className="hero-tile-copy">
+        <span className="hero-tile-label">{nhan}</span>
+        <strong>{tieuDe}</strong>
+        <span className="hero-tile-cta">Xem ngay <Icon name="arrowRight" size={14} /></span>
+      </div>
+      {sp && <span className="hero-tile-media"><ProductMedia src={sp.anhChinh} ten={sp.ten} size="md" loading="eager" /></span>}
+    </Link>
+  );
+}
+
+function Hero({ noiBat, khuyenMai, moiNhat, dangTai }) {
   const [chon, setChon] = useState(0);
-  const sp = noiBat[chon];
-  const showcase = noiBat.slice(0, 4);
+  const [tamDung, setTamDung] = useState(false);
+  const caiDat = useCaiDat();
+  const nguongMienPhi = Number(caiDat.mien_phi_van_chuyen_tu);
+  const slides = noiBat.slice(0, 4);
+  const soSlide = slides.length;
+
+  // Tự chuyển slide; dừng khi rê chuột / focus vào banner hoặc người dùng giảm chuyển động.
+  useEffect(() => {
+    if (soSlide < 2 || tamDung) return undefined;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const t = setInterval(() => setChon((c) => (c + 1) % soSlide), THOI_GIAN_TRUOT);
+    return () => clearInterval(t);
+  }, [soSlide, tamDung]);
+
+  const di = (buoc) => setChon((c) => (c + buoc + soSlide) % soSlide);
+  const kmDauTien = khuyenMai[0];
+  const giamMax = kmDauTien ? phanTramGiam(kmDauTien.giaBan, kmDauTien.giaGoc) : 0;
+
+  const uuDiem = [
+    { icon: 'shield', tieuDe: 'Chính hãng 100%', moTa: 'Bảo hành rõ ràng' },
+    { icon: 'truck', tieuDe: nguongMienPhi > 0 ? 'Miễn phí giao hàng' : 'Giao toàn quốc', moTa: nguongMienPhi > 0 ? `Đơn từ ${formatTien(nguongMienPhi)}` : 'Theo dõi đơn trực tuyến' },
+    { icon: 'refresh', tieuDe: 'Đổi trả dễ dàng', moTa: 'Khi lỗi kỹ thuật, giao sai' },
+    { icon: 'wallet', tieuDe: 'Thanh toán linh hoạt', moTa: 'COD hoặc PayOS' },
+  ];
 
   return (
     <section className="hero" aria-labelledby="hero-title">
-      <div className="hero-bg" aria-hidden="true" />
-      <div className="container hero-inner">
-        <div className="hero-copy">
-          <h1 id="hero-title">Nâng cấp <span className="text-gradient">mọi kết nối</span> của bạn.</h1>
-          <p className="hero-lead">
-            Phụ kiện công nghệ được chọn lọc – bảo hành rõ ràng, giao tận nơi, thanh toán khi nhận hàng.
-          </p>
-          <div className="hero-actions">
-            <Link to="/san-pham" className="btn btn-accent btn-lg">Khám phá sản phẩm <Icon name="arrowRight" size={18} /></Link>
-          </div>
-        </div>
-
-        <div className="hero-showcase">
+      <h1 id="hero-title" className="visually-hidden">TechGear – phụ kiện công nghệ chính hãng</h1>
+      <div className="container hero-grid">
+        <div
+          className="hero-slider"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Sản phẩm nổi bật"
+          onMouseEnter={() => setTamDung(true)}
+          onMouseLeave={() => setTamDung(false)}
+          onFocus={() => setTamDung(true)}
+          onBlur={() => setTamDung(false)}
+        >
           {dangTai ? (
-            <div className="showcase-card"><SkeletonBlock height="100%" className="skeleton-dark" /></div>
-          ) : sp ? (
+            <SkeletonBlock height="100%" />
+          ) : soSlide === 0 ? (
+            <div className="hero-slide slide-blue is-active">
+              <div className="hero-slide-copy">
+                <span className="hero-slide-eyebrow">TechGear</span>
+                <h2>Nâng cấp mọi kết nối của bạn.</h2>
+                <Link to="/san-pham" className="btn btn-light btn-lg">Khám phá sản phẩm <Icon name="arrowRight" size={18} /></Link>
+              </div>
+            </div>
+          ) : (
             <>
-              <Link to={`/san-pham/${sp.slug}`} className="showcase-card" key={sp.id}>
-                <span className="showcase-tag"><Icon name="sparkle" size={14} /> Nổi bật</span>
-                <div className="showcase-media"><ProductMedia src={sp.anhChinh} ten={sp.ten} size="xl" loading="eager" /></div>
-                <div className="showcase-info">
-                  <div>
-                    {sp.tenThuongHieu && <span className="showcase-brand">{sp.tenThuongHieu}</span>}
-                    <strong>{sp.ten}</strong>
+              {slides.map((sp, i) => {
+                const giam = phanTramGiam(sp.giaBan, sp.giaGoc);
+                const dangChon = i === chon;
+                return (
+                  <div
+                    key={sp.id}
+                    className={`hero-slide ${GIAO_DIEN_SLIDE[i % GIAO_DIEN_SLIDE.length]}${dangChon ? ' is-active' : ''}`}
+                    role="group"
+                    aria-roledescription="slide"
+                    aria-label={`${i + 1} / ${soSlide}`}
+                    aria-hidden={!dangChon}
+                    inert={dangChon ? undefined : ''}
+                  >
+                    <div className="hero-slide-copy">
+                      <span className="hero-slide-eyebrow">{sp.tenThuongHieu || 'Nổi bật'}{giam > 0 && <em>Giảm {giam}%</em>}</span>
+                      <h2>{sp.ten}</h2>
+                      <Price giaBan={sp.giaBan} giaGoc={sp.giaGoc} size="lg" />
+                      <div className="hero-slide-actions">
+                        <Link to={`/san-pham/${sp.slug}`} className="btn btn-light btn-lg">Mua ngay <Icon name="arrowRight" size={18} /></Link>
+                        <Link to="/san-pham" className="hero-slide-link">Xem tất cả sản phẩm</Link>
+                      </div>
+                    </div>
+                    <div className="hero-slide-media">
+                      <span className="hero-slide-disc" aria-hidden="true" />
+                      <ProductMedia src={sp.anhChinh} ten={sp.ten} size="xl" loading={i === 0 ? 'eager' : 'lazy'} />
+                    </div>
                   </div>
-                  <Price giaBan={sp.giaBan} giaGoc={sp.giaGoc} size="lg" />
-                </div>
-              </Link>
-              {showcase.length > 1 && (
-                <div className="showcase-thumbs" role="tablist" aria-label="Sản phẩm nổi bật">
-                  {showcase.map((item, i) => (
-                    <button
-                      type="button"
-                      role="tab"
-                      key={item.id}
-                      aria-selected={i === chon}
-                      aria-label={item.ten}
-                      className={i === chon ? 'is-active' : undefined}
-                      onClick={() => setChon(i)}
-                    >
-                      <ProductMedia src={item.anhChinh} ten={item.ten} size="sm" />
-                    </button>
-                  ))}
-                </div>
+                );
+              })}
+              {soSlide > 1 && (
+                <>
+                  <button type="button" className="hero-arrow hero-arrow-prev" onClick={() => di(-1)} aria-label="Slide trước">
+                    <Icon name="arrowRight" size={20} className="rotate-180" />
+                  </button>
+                  <button type="button" className="hero-arrow hero-arrow-next" onClick={() => di(1)} aria-label="Slide tiếp">
+                    <Icon name="arrowRight" size={20} />
+                  </button>
+                  <div className="hero-dots">
+                    {slides.map((sp, i) => (
+                      <button
+                        type="button"
+                        key={sp.id}
+                        className={i === chon ? 'is-active' : undefined}
+                        aria-label={`Xem slide ${i + 1}: ${sp.ten}`}
+                        aria-current={i === chon || undefined}
+                        onClick={() => setChon(i)}
+                      />
+                    ))}
+                  </div>
+                </>
               )}
             </>
-          ) : (
-            <div className="showcase-card showcase-empty">
-              <div className="showcase-media"><Icon name="headphones" size={140} strokeWidth={0.8} /></div>
-            </div>
           )}
         </div>
+
+        <div className="hero-side">
+          {dangTai ? (
+            <>
+              <div className="hero-tile skeleton" />
+              <div className="hero-tile skeleton" />
+            </>
+          ) : (
+            <>
+              <HeroTile
+                kieu="pink"
+                sp={kmDauTien}
+                nhan="Khuyến mãi"
+                tieuDe={giamMax > 0 ? `Giảm đến ${giamMax}%` : 'Ưu đãi hôm nay'}
+                to={LINK_KHUYEN_MAI}
+              />
+              <HeroTile kieu="blue" sp={moiNhat[0]} nhan="Hàng mới về" tieuDe="Sản phẩm mới nhất" to="/san-pham?sapXep=moi_nhat" />
+            </>
+          )}
+        </div>
+
+        <ul className="hero-perks">
+          {uuDiem.map((ud) => (
+            <li key={ud.icon}>
+              <span className="hero-perk-icon"><Icon name={ud.icon} size={22} /></span>
+              <span><strong>{ud.tieuDe}</strong><small>{ud.moTa}</small></span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -116,8 +217,7 @@ function SectionHead({ tieuDe, to, nhanLink = 'Xem tất cả', canGiua = false 
 function CategoryBento({ danhMucs, dangTai }) {
   if (!dangTai && danhMucs.length === 0) return null;
   return (
-    <Reveal as="section" className="section container" aria-labelledby="dm-title">
-      <SectionHead tieuDe={<span id="dm-title">Mua sắm theo nhu cầu</span>} to="/san-pham" />
+    <Reveal as="section" className="section section-tight container" aria-label="Danh mục sản phẩm">
       <div className="bento">
         {dangTai
           ? Array.from({ length: 4 }, (_, i) => <div key={i} className="bento-tile skeleton" />)
@@ -173,7 +273,7 @@ function BrandBanner() {
           <p>
             Nhanh tay sở hữu các sản phẩm công nghệ với mức giá ưu đãi cực sốc. Chương trình chỉ áp dụng trong thời gian có hạn!
           </p>
-          <Link to="/san-pham" className="btn btn-light statement-btn">Mua sắm ngay <Icon name="arrowRight" size={18} /></Link>
+          <Link to={LINK_KHUYEN_MAI} className="btn btn-light statement-btn">Mua sắm ngay <Icon name="arrowRight" size={18} /></Link>
         </div>
         <div className="statement-media" aria-hidden="true">
           <img src="/images/uu-dai-tai-nghe.jpg" alt="" loading="lazy" />
@@ -183,25 +283,84 @@ function BrandBanner() {
   );
 }
 
-const LY_DO = [
-  { icon: 'shield', tieuDe: 'Hàng chính hãng', moTa: 'Nguồn gốc rõ ràng, bảo hành theo từng sản phẩm.' },
-  { icon: 'truck', tieuDe: 'Giao nhanh toàn quốc', moTa: 'Đóng gói cẩn thận, theo dõi trạng thái đơn trực tuyến.' },
-  { icon: 'refresh', tieuDe: 'Đổi trả dễ dàng', moTa: 'Hỗ trợ đổi khi sản phẩm lỗi kỹ thuật hoặc giao sai.' },
-  { icon: 'headset', tieuDe: 'Tư vấn tận tâm', moTa: 'Đội ngũ hỗ trợ chọn phụ kiện phù hợp thiết bị của bạn.' },
-];
+const dinhDangNgay = new Intl.DateTimeFormat('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
 
-function WhyUs() {
+/** Chữ cái đầu của tên (tối đa 2) cho ảnh đại diện, VD "Trần Thị Bình" → "TB". */
+function chuCaiDau(hoTen = '') {
+  const tu = hoTen.trim().split(/\s+/).filter(Boolean);
+  if (tu.length === 0) return '?';
+  return (tu.length === 1 ? tu[0][0] : tu[0][0] + tu[tu.length - 1][0]).toUpperCase();
+}
+
+function CustomerReviews({ danhGias, dangTai }) {
+  const trackRef = useRef(null);
+  const [dau, setDau] = useState(true);
+  const [cuoi, setCuoi] = useState(false);
+
+  const capNhatNut = () => {
+    const el = trackRef.current;
+    if (!el) return;
+    setDau(el.scrollLeft <= 4);
+    setCuoi(el.scrollLeft + el.clientWidth >= el.scrollWidth - 4);
+  };
+
+  useEffect(() => {
+    capNhatNut();
+    window.addEventListener('resize', capNhatNut);
+    return () => window.removeEventListener('resize', capNhatNut);
+  }, [danhGias.length, dangTai]);
+
+  const cuon = (huong) => {
+    const el = trackRef.current;
+    if (!el) return;
+    const the = el.querySelector('.review-card');
+    const buoc = the ? the.getBoundingClientRect().width + 20 : el.clientWidth * 0.8;
+    el.scrollBy({ left: huong * buoc, behavior: 'smooth' });
+  };
+
+  if (!dangTai && danhGias.length === 0) return null;
   return (
-    <Reveal as="section" className="section container" aria-labelledby="why-title">
-      <SectionHead canGiua tieuDe={<span id="why-title">Trải nghiệm mua sắm đáng tin cậy</span>} />
-      <div className="why-grid">
-        {LY_DO.map((ld, i) => (
-          <div key={ld.tieuDe} className="why-item reveal-item" style={{ '--i': i }}>
-            <span className="why-icon"><Icon name={ld.icon} size={24} /></span>
-            <h3>{ld.tieuDe}</h3>
-            <p>{ld.moTa}</p>
+    <Reveal as="section" className="section reviews" aria-labelledby="kh-title">
+      <div className="container">
+        <div className="reviews-head">
+          <h2 id="kh-title">Trải nghiệm khách hàng thực tế</h2>
+          <p>Đánh giá thật từ khách đã mua và nhận hàng tại TechGear.</p>
+        </div>
+
+        <div className="reviews-body">
+          <div className="reviews-nav">
+            <button type="button" onClick={() => cuon(-1)} disabled={dau} aria-label="Đánh giá trước">
+              <Icon name="arrowRight" size={20} className="rotate-180" />
+            </button>
+            <button type="button" onClick={() => cuon(1)} disabled={cuoi} aria-label="Đánh giá tiếp">
+              <Icon name="arrowRight" size={20} />
+            </button>
           </div>
-        ))}
+
+          <div className="reviews-track" ref={trackRef} onScroll={capNhatNut} tabIndex={0} aria-label="Danh sách đánh giá">
+          {dangTai
+            ? Array.from({ length: 4 }, (_, i) => <div key={i} className="review-card skeleton" />)
+            : danhGias.map((dg) => (
+              <figure key={dg.id} className="review-card">
+                <span className="review-mark" aria-hidden="true">&ldquo;</span>
+                <Stars diem={dg.soSao} size={16} />
+                <blockquote className="review-quote">{dg.noiDung}</blockquote>
+                <Link to={`/san-pham/${dg.slugSanPham}`} className="review-product">
+                  <span className="review-product-media"><ProductMedia src={dg.anhSanPham} ten={dg.tenSanPham} size="sm" /></span>
+                  <span className="review-product-name">{dg.tenSanPham}</span>
+                  <Icon name="arrowRight" size={16} />
+                </Link>
+                <figcaption className="review-author">
+                  <span className="review-avatar" aria-hidden="true">{chuCaiDau(dg.hoTen)}</span>
+                  <span className="review-who">
+                    <strong>{dg.hoTen}</strong>
+                    <span className="review-verified"><Icon name="shield" size={13} /> Đã mua hàng{dg.ngayTao && <> · <time dateTime={dg.ngayTao}>{dinhDangNgay.format(new Date(dg.ngayTao))}</time></>}</span>
+                  </span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
       </div>
     </Reveal>
   );
@@ -212,6 +371,8 @@ export default function HomePage() {
   const [thuongHieu] = useThuongHieu();
   const [noiBat, setNoiBat] = useState([]);
   const [moiNhat, setMoiNhat] = useState([]);
+  const [khuyenMai, setKhuyenMai] = useState([]);
+  const [danhGias, setDanhGias] = useState([]);
   const [banners, setBanners] = useState([]);
   const [dangTai, setDangTai] = useState(true);
   const [loi, setLoi] = useState('');
@@ -219,30 +380,42 @@ export default function HomePage() {
   useEffect(() => {
     Promise.allSettled([
       catalogApi.laySanPhamNoiBat(),
-      catalogApi.timSanPham({ sapXep: 'moi_nhat', kichThuoc: 10 }),
+      catalogApi.timSanPham({ sapXep: 'moi_nhat', kichThuoc: 40 }),
       storeApi.layBanner(),
-    ]).then(([nb, mn, bn]) => {
+      catalogApi.laySanPhamKhuyenMai(SO_SP_KHUYEN_MAI),
+      catalogApi.layDanhGiaNoiBat(6),
+    ]).then(([nb, mn, bn, km, dg]) => {
       if (nb.status === 'fulfilled') setNoiBat(nb.value);
       else setLoi(layThongBaoLoi(nb.reason));
-      if (mn.status === 'fulfilled') setMoiNhat(mn.value.noiDung);
+      // Mục "mới nhất" chỉ hiện hàng giá gốc: hàng đang giảm đã có ở mục khuyến mãi
+      if (mn.status === 'fulfilled') setMoiNhat(mn.value.noiDung.filter((sp) => phanTramGiam(sp.giaBan, sp.giaGoc) === 0).slice(0, SO_SP_MOI_NHAT));
       if (bn.status === 'fulfilled') setBanners(bn.value);
+      if (km.status === 'fulfilled') setKhuyenMai(km.value.noiDung);
+      if (dg.status === 'fulfilled') setDanhGias(dg.value);
     }).finally(() => setDangTai(false));
   }, []);
 
 
   return (
     <div className="home">
-      <Hero noiBat={noiBat} dangTai={dangTai} />
+      <Hero noiBat={noiBat} khuyenMai={khuyenMai} moiNhat={moiNhat} dangTai={dangTai} />
       <BrandStrip thuongHieu={thuongHieu} />
 
       {loi && <div className="container section-tight"><ErrorMessage>{loi}</ErrorMessage></div>}
 
       <CategoryBento danhMucs={danhMucs} dangTai={dangTaiDanhMuc} />
 
-      {(dangTai || noiBat.length > 0) && (
-        <Reveal as="section" className="section container" aria-labelledby="nb-title">
-          <SectionHead tieuDe={<span id="nb-title">Sản phẩm nổi bật</span>} />
-          <ProductCarousel sanPhams={noiBat} dangTai={dangTai} nhan="Sản phẩm nổi bật" />
+      {(dangTai || khuyenMai.length > 0) && (
+        <Reveal as="section" className="section container" aria-labelledby="km-title">
+          <SectionHead tieuDe={<span id="km-title">Sản phẩm khuyến mãi</span>} to={LINK_KHUYEN_MAI} />
+          {/* Lưới cố định 2 hàng × 4 để thấy đủ 8 sản phẩm khuyến mãi, không cần cuộn */}
+          <div className="product-grid home-promo-grid">
+            {dangTai
+              ? Array.from({ length: SO_SP_KHUYEN_MAI }, (_, i) => <ProductCardSkeleton key={i} />)
+              : khuyenMai.map((sp, i) => (
+                <div className="reveal-item" style={{ '--i': i }} key={sp.id}><ProductCard sanPham={sp} /></div>
+              ))}
+          </div>
         </Reveal>
       )}
 
@@ -250,13 +423,20 @@ export default function HomePage() {
 
       {(dangTai || moiNhat.length > 0) && (
         <Reveal as="section" className="section container" aria-labelledby="mn-title">
-          <SectionHead tieuDe={<span id="mn-title">Hàng mới về</span>} to="/san-pham?sapXep=moi_nhat" />
-          <ProductCarousel sanPhams={moiNhat} dangTai={dangTai} badge="Mới" nhan="Hàng mới về" dieuHuong="khong" />
+          <SectionHead tieuDe={<span id="mn-title">Sản phẩm mới nhất</span>} to="/san-pham?sapXep=moi_nhat" />
+          <ProductCarousel sanPhams={moiNhat} dangTai={dangTai} badge="Mới" nhan="Sản phẩm mới nhất" />
+        </Reveal>
+      )}
+
+      {(dangTai || noiBat.length > 0) && (
+        <Reveal as="section" className="section container" aria-labelledby="nb-title">
+          <SectionHead tieuDe={<span id="nb-title">Sản phẩm nổi bật</span>} to="/san-pham?sapXep=pho_bien" />
+          <ProductCarousel sanPhams={noiBat} dangTai={dangTai} nhan="Sản phẩm nổi bật" />
         </Reveal>
       )}
 
       <BrandBanner />
-      <WhyUs />
+      <CustomerReviews danhGias={danhGias} dangTai={dangTai} />
     </div>
   );
 }

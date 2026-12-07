@@ -3,6 +3,13 @@ import useCaiDat, { dinhDangSoDienThoai } from '../hooks/useCaiDat.js';
 import { useDanhMuc } from '../hooks/useCatalog.js';
 import Icon from './ui/Icon.jsx';
 
+const CAM_KET = [
+  { icon: 'shield', tieuDe: 'Hàng chính hãng', moTa: 'Nguồn gốc rõ ràng, bảo hành theo từng sản phẩm.' },
+  { icon: 'truck', tieuDe: 'Giao nhanh toàn quốc', moTa: 'Đóng gói cẩn thận, theo dõi trạng thái đơn trực tuyến.' },
+  { icon: 'refresh', tieuDe: 'Đổi trả dễ dàng', moTa: 'Hỗ trợ đổi khi sản phẩm lỗi kỹ thuật hoặc giao sai.' },
+  { icon: 'headset', tieuDe: 'Tư vấn tận tâm', moTa: 'Đội ngũ hỗ trợ chọn phụ kiện phù hợp thiết bị của bạn.' },
+];
+
 export default function Footer() {
   const caiDat = useCaiDat();
   const [danhMucs] = useDanhMuc();
@@ -13,6 +20,18 @@ export default function Footer() {
   return (
     <footer className="footer">
       <div className="container">
+        <ul className="footer-perks" aria-label={`Cam kết của ${tenCuaHang}`}>
+          {CAM_KET.map((ck) => (
+            <li key={ck.tieuDe}>
+              <span className="footer-perk-icon" aria-hidden="true"><Icon name={ck.icon} size={22} /></span>
+              <div>
+                <h2>{ck.tieuDe}</h2>
+                <p>{ck.moTa}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+
         <div className="footer-top">
           <div className="footer-brand-col">
             <Link to="/" className="footer-logo" aria-label={`${tenCuaHang} – Trang chủ`}>

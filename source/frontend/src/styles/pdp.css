@@ -1,0 +1,172 @@
+/* =========================================================
+   TRANG CHI TIẾT SẢN PHẨM (pdp)
+   Trên: ảnh (dãy ảnh nhỏ dọc + ảnh lớn) | khung mua hàng
+   Giữa: thanh mục dính (Mô tả / Thông số / Đánh giá)
+   Dưới: mô tả + bảng thông số dính bên phải, đánh giá, sản phẩm tương tự
+   ========================================================= */
+.pdp { --pdp-sticky: calc(64px + var(--sp-4)); }
+
+.pdp-top { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: start; margin-top: var(--sp-2); }
+
+/* ---------- Ảnh ---------- */
+.pdp-gallery { position: sticky; top: var(--pdp-sticky); display: grid; gap: var(--sp-3); }
+.pdp-gallery.has-thumbs { grid-template-columns: 76px minmax(0, 1fr); align-items: start; }
+.pdp-thumbs { display: flex; flex-direction: column; gap: var(--sp-3); max-height: 100%; overflow-y: auto; scrollbar-width: none; }
+.pdp-thumbs::-webkit-scrollbar { display: none; }
+.pdp-thumbs button { flex: none; width: 76px; aspect-ratio: 1; padding: 6px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); overflow: hidden; transition: border-color var(--dur-fast), box-shadow var(--dur-fast); }
+.pdp-thumbs button .media-img { width: 100%; height: 100%; object-fit: contain; border-radius: calc(var(--r-md) - 6px); mix-blend-mode: multiply; }
+.pdp-thumbs button .media-placeholder { background: none; }
+.pdp-thumbs button:hover { border-color: var(--line-strong); }
+.pdp-thumbs button.is-active { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+
+.pdp-stage { position: relative; aspect-ratio: 1 / 1; border: 1px solid var(--line); border-radius: var(--r-xl); background: var(--surface); overflow: hidden; }
+.pdp-stage.skeleton { border: 0; }
+.pdp-stage-img { width: 100%; height: 100%; padding: 8%; animation: fade-in 360ms var(--ease-out); }
+.pdp-stage-img .media-img { width: 100%; height: 100%; object-fit: contain; border-radius: var(--r-lg); mix-blend-mode: multiply; transition: transform 600ms var(--ease-out); }
+.pdp-stage:hover .pdp-stage-img .media-img { transform: scale(1.05); }
+.pdp-stage-img .media-placeholder { background: none; }
+.pdp-stage-img .media-placeholder svg { width: 46%; height: 46%; max-width: 280px; max-height: 280px; }
+.pdp-stage-badges { position: absolute; z-index: 1; top: var(--sp-5); left: var(--sp-5); display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.pdp-stage-badges .badge { height: 28px; padding: 0 12px; font-size: var(--fs-xs); }
+.pdp-chip { display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 12px; border-radius: var(--r-pill); background: var(--surface-2); color: var(--ink); font-size: var(--fs-xs); font-weight: 600; }
+.pdp-stage-arrow { position: absolute; z-index: 1; top: 50%; display: grid; place-items: center; width: 44px; height: 44px; margin-top: -22px; border: 1px solid var(--line); border-radius: 50%; background: rgba(255, 255, 255, 0.92); color: var(--ink); box-shadow: var(--shadow-sm); opacity: 0; transition: opacity var(--dur), background var(--dur), color var(--dur); }
+.pdp-stage-arrow.is-prev { left: var(--sp-4); }
+.pdp-stage-arrow.is-next { right: var(--sp-4); }
+.pdp-stage:hover .pdp-stage-arrow, .pdp-stage-arrow:focus-visible { opacity: 1; }
+.pdp-stage-arrow:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+.pdp-stage-count { position: absolute; z-index: 1; right: var(--sp-5); bottom: var(--sp-5); padding: 4px 10px; border-radius: var(--r-pill); background: rgba(1, 0, 2, 0.6); color: #fff; font-size: var(--fs-xs); font-weight: 600; }
+
+/* ---------- Khung thông tin & mua hàng ---------- */
+.pdp-info { display: flex; flex-direction: column; min-width: 0; }
+.pdp-meta { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); margin-bottom: var(--sp-3); }
+.pdp-brand { display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: var(--r-pill); color: var(--ink); font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; transition: background var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast); }
+.pdp-brand:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+.pdp-sku { color: var(--muted); font-size: var(--fs-xs); }
+.pdp-info h1 { margin: 0 0 var(--sp-3); font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.1rem); line-height: 1.2; letter-spacing: -0.03em; text-wrap: pretty; }
+.pdp-rating { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-5); font-size: var(--fs-sm); }
+.pdp-rating a { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); }
+.pdp-rating a span { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.pdp-rating a:hover span { color: var(--ink); }
+.pdp-stock { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+.pdp-stock-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 18%, transparent); }
+.pdp-stock.is-in { color: var(--success); }
+.pdp-stock.is-low { color: var(--warning); }
+.pdp-stock.is-out, .pdp-stock.is-none { color: var(--muted); }
+
+.pdp-price { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); margin: var(--sp-5) 0; padding: var(--sp-5) var(--sp-6); border-radius: var(--r-lg); background: var(--surface-2); }
+.pdp-price .price { margin: 0; }
+.pdp-price-notes { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.pdp-save, .pdp-freeship { display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 12px; border-radius: var(--r-pill); font-size: var(--fs-xs); font-weight: 700; }
+.pdp-save { background: var(--sale-bg); color: var(--sale); }
+.pdp-freeship { background: var(--surface); color: var(--ink); }
+.pdp-short { margin: 0 0 var(--sp-5); color: var(--text); line-height: 1.7; }
+
+.pdp-highlights { margin-bottom: var(--sp-6); }
+.pdp-highlights dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin: 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--line); overflow: hidden; }
+.pdp-highlights dl div { padding: var(--sp-3) var(--sp-4); background: var(--surface); }
+.pdp-highlights dt { margin-bottom: 2px; color: var(--muted); font-size: var(--fs-xs); }
+.pdp-highlights dd { margin: 0; color: var(--ink); font-size: var(--fs-sm); font-weight: 600; }
+.pdp-link { display: inline-flex; align-items: center; gap: 6px; margin-top: var(--sp-3); color: var(--ink); font-size: var(--fs-sm); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.pdp-link svg { transition: transform var(--dur) var(--ease-out); }
+.pdp-link:hover svg { transform: translateX(3px); }
+
+.pdp-option { margin-bottom: var(--sp-5); }
+.pdp-option-label { margin: 0 0 var(--sp-3); color: var(--ink); font-size: var(--fs-sm); font-weight: 700; }
+.pdp-option-label span { color: var(--muted); font-weight: 500; }
+.pdp-option-values { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+
+.pdp-buy { display: grid; gap: var(--sp-3); margin-top: var(--sp-2); }
+.pdp-buy-row { display: flex; align-items: center; gap: var(--sp-3); }
+.pdp-buy-row .stepper { height: 54px; }
+.pdp-add { flex: 1; min-height: 54px; }
+.pdp-like { width: 54px; height: 54px; flex: none; border: 1px solid var(--line-strong); }
+.pdp-like:hover { border-color: var(--ink); background: var(--surface); color: var(--sale); }
+.pdp-like.is-active { color: var(--sale); border-color: var(--sale); background: var(--sale-bg); }
+.pdp-like.is-active svg { fill: currentColor; animation: heart-pop 360ms var(--ease-out); }
+.pdp-buy-now { flex-direction: column; gap: 4px; min-height: 64px; border-radius: var(--r-lg); }
+.pdp-buy-now span { font-size: var(--fs-base); font-weight: 700; }
+.pdp-buy-now small { font-size: var(--fs-xs); font-weight: 500; opacity: 0.72; }
+
+.pdp-perks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); margin: var(--sp-6) 0 0; padding: 0; list-style: none; }
+.pdp-perks li { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); color: var(--muted); font-size: var(--fs-xs); }
+.pdp-perks svg { flex: none; color: var(--ink); }
+.pdp-perks strong { display: block; color: var(--ink); font-size: var(--fs-sm); font-weight: 600; }
+
+/* ---------- Thanh mục dính ---------- */
+.pdp-content { margin-top: clamp(40px, 4vw, 64px); }
+.pdp-tabs { position: sticky; top: 64px; z-index: 5; display: flex; gap: var(--sp-6); border-bottom: 1px solid var(--line); background: var(--bg); overflow-x: auto; scrollbar-width: none; }
+.pdp-tabs::-webkit-scrollbar { display: none; }
+.pdp-tabs a { position: relative; display: inline-flex; align-items: center; gap: 8px; flex: none; padding: var(--sp-4) 0; color: var(--muted); font-size: var(--fs-sm); font-weight: 600; }
+.pdp-tabs a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--ink); transform: scaleX(0); transition: transform var(--dur) var(--ease-out); }
+.pdp-tabs a:hover, .pdp-tabs a.is-active { color: var(--ink); }
+.pdp-tabs a.is-active::after { transform: scaleX(1); }
+.pdp-tabs a span, .pdp-count { display: inline-grid; place-items: center; min-width: 24px; height: 22px; padding: 0 7px; border-radius: var(--r-pill); background: var(--surface-2); color: var(--muted); font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0; }
+
+/* ---------- Mô tả + thông số ---------- */
+.pdp-section { scroll-margin-top: calc(64px + 60px); }
+.pdp-section > h2 { display: flex; align-items: center; gap: var(--sp-3); margin: 0 0 var(--sp-5); font-size: var(--fs-lg); letter-spacing: -0.02em; }
+.pdp-body { display: grid; gap: clamp(28px, 4vw, 64px); margin-top: var(--sp-8); align-items: start; }
+.pdp-body.has-both { grid-template-columns: minmax(0, 1.5fr) minmax(320px, 1fr); }
+.pdp-body .prose { max-width: 72ch; }
+.pdp-specs { padding: var(--sp-6); border: 1px solid var(--line); border-radius: var(--r-xl); background: var(--surface); }
+.pdp-body.has-both .pdp-specs { position: sticky; top: calc(64px + 72px); }
+.pdp-specs dl { margin: 0; }
+.pdp-specs dl div { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: var(--sp-4); padding: var(--sp-3) var(--sp-3); border-radius: var(--r-sm); font-size: var(--fs-sm); }
+.pdp-specs dl div:nth-child(odd) { background: var(--surface-2); }
+.pdp-specs dt { color: var(--muted); }
+.pdp-specs dd { margin: 0; color: var(--ink); font-weight: 500; }
+
+/* ---------- Đánh giá ---------- */
+.pdp-reviews { margin-top: var(--sp-12); padding-top: var(--sp-10); border-top: 1px solid var(--line); }
+.pdp-reviews-layout { display: grid; grid-template-columns: minmax(240px, 300px) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+.pdp-review-score { position: sticky; top: calc(64px + 72px); display: grid; justify-items: start; gap: var(--sp-2); padding: var(--sp-6); border-radius: var(--r-xl); background: var(--surface-2); }
+.pdp-review-score strong { color: var(--ink); font-size: 3.5rem; font-weight: 800; line-height: 1; letter-spacing: -0.04em; }
+.pdp-review-score strong small { margin-left: 4px; color: var(--muted); font-size: var(--fs-md); font-weight: 600; letter-spacing: 0; }
+.pdp-review-score > span { color: var(--muted); font-size: var(--fs-sm); }
+.pdp-review-score p { margin: var(--sp-3) 0 0; padding-top: var(--sp-4); border-top: 1px solid var(--line-strong); color: var(--muted); font-size: var(--fs-xs); line-height: 1.6; }
+.pdp-review-score p a { color: var(--ink); font-weight: 600; text-decoration: underline; }
+.pdp-review-col { display: grid; gap: var(--sp-5); min-width: 0; }
+.pdp-review-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); transition: opacity var(--dur); }
+.pdp-review-list.is-loading { opacity: 0.5; }
+.pdp-review { display: flex; flex-direction: column; gap: var(--sp-3); padding: var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+.pdp-review header { display: flex; align-items: center; gap: var(--sp-3); }
+.pdp-review header > div { display: grid; gap: 2px; min-width: 0; }
+.pdp-review header strong { color: var(--ink); font-size: var(--fs-sm); }
+.pdp-review header time { margin-left: auto; color: var(--muted); font-size: var(--fs-xs); white-space: nowrap; }
+.pdp-review-avatar { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--ink); color: #fff; font-size: var(--fs-xs); font-weight: 700; }
+.pdp-review:nth-child(even) .pdp-review-avatar { background: var(--accent-500); color: var(--ink); }
+.pdp-review-verified { display: inline-flex; align-items: center; gap: 4px; color: var(--success); font-size: var(--fs-xs); font-weight: 600; }
+.pdp-review p { margin: 0; color: var(--text); line-height: 1.7; white-space: pre-wrap; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1279px) {
+  .pdp-review-list { grid-template-columns: 1fr; }
+}
+@media (max-width: 1023px) {
+  .pdp-top { grid-template-columns: 1fr; }
+  .pdp-gallery { position: static; }
+  .pdp-body.has-both { grid-template-columns: 1fr; }
+  .pdp-body.has-both .pdp-specs { position: static; }
+  .pdp-reviews-layout { grid-template-columns: 1fr; }
+  .pdp-review-score { position: static; grid-template-columns: auto 1fr; align-items: center; column-gap: var(--sp-5); }
+  .pdp-review-score strong { grid-row: span 2; }
+  .pdp-review-score p { grid-column: 1 / -1; }
+}
+@media (max-width: 767px) {
+  .pdp-gallery.has-thumbs { grid-template-columns: 1fr; }
+  .pdp-thumbs { order: 2; flex-direction: row; overflow-x: auto; }
+  .pdp-thumbs button { width: 64px; }
+  .pdp-stage { margin-inline: calc(var(--gutter) * -1); border-inline: 0; border-radius: 0; }
+  .pdp-stage-arrow { display: none; }
+  .pdp-price { padding: var(--sp-4) var(--sp-5); }
+  .pdp-tabs { top: 56px; }
+}
+@media (max-width: 520px) {
+  .pdp-buy-row { flex-wrap: wrap; }
+  .pdp-buy-row .stepper { flex: 1; justify-content: space-between; }
+  .pdp-add { order: 3; flex-basis: 100%; }
+  .pdp-perks { grid-template-columns: 1fr; }
+  .pdp-highlights dl { grid-template-columns: 1fr; }
+  .pdp-specs { padding: var(--sp-4); }
+  .pdp-specs dl div { grid-template-columns: 1fr; gap: 2px; }
+}

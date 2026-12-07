@@ -17,6 +17,9 @@ import java.util.List;
 @RequiredArgsConstructor
 public class DanhGiaService {
 
+    /** Số sao tối thiểu của đánh giá hiện ở trang chủ. */
+    static final int SAO_TOI_THIEU_NOI_BAT = 4;
+
     private final JdbcClient jdbc;
 
     private record Don(Long id, String trangThai) {
@@ -93,5 +96,30 @@ public class DanhGiaService {
                 .param("sp", sanPhamId).param("gioiHan", kichThuoc).param("boQua", (long) trang * kichThuoc)
                 .query(DanhGiaDto.CongKhai.class).list();
         return new PageResponse<>(noiDung, trang, kichThuoc, tong, (int) ((tong + kichThuoc - 1) / kichThuoc));
+    }
+
+    /**
+     * Đánh giá cho trang chủ: đã duyệt, từ {@value #SAO_TOI_THIEU_NOI_BAT} sao, có nội dung, của sản phẩm đang bán;
+     * mới nhất trước.
+     */
+    @Transactional(readOnly = true)
+    public List<DanhGiaDto.NoiBat> noiBat(int gioiHan) {
+        return jdbc.sql("""
+                        SELECT dg.id, nd.ho_ten, dg.so_sao, dg.noi_dung, dg.created_at AS ngay_tao,
+                               sp.ten AS ten_san_pham, sp.slug AS slug_san_pham,
+                               (SELECT ha.duong_dan FROM hinh_anh_san_pham ha WHERE ha.san_pham_id = sp.id
+                                ORDER BY ha.la_anh_chinh DESC, ha.thu_tu, ha.id LIMIT 1) AS anh_san_pham
+                        FROM danh_gia dg
+                        JOIN nguoi_dung nd ON nd.id = dg.nguoi_dung_id
+                        JOIN san_pham sp ON sp.id = dg.san_pham_id
+                        JOIN danh_muc dm ON dm.id = sp.danh_muc_id
+                        LEFT JOIN danh_muc dmc ON dmc.id = dm.danh_muc_cha_id
+                        WHERE dg.trang_thai = 'da_duyet' AND dg.so_sao >= :saoToiThieu
+                          AND dg.noi_dung IS NOT NULL AND trim(dg.noi_dung) <> ''
+                          AND (""" + HienThi.SAN_PHAM_DANG_HIEN_THI + """
+                        ) ORDER BY dg.created_at DESC, dg.id DESC LIMIT :gioiHan
+                        """)
+                .param("saoToiThieu", SAO_TOI_THIEU_NOI_BAT).param("gioiHan", gioiHan)
+                .query(DanhGiaDto.NoiBat.class).list();
     }
 }

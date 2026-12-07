@@ -36,6 +36,13 @@ class DanhGiaController {
         return danhGiaService.coTheViet(JwtService.nguoiDungId(jwt));
     }
 
+    @GetMapping("/api/danh-gia/noi-bat")
+    List<DanhGiaDto.NoiBat> noiBat(
+            @RequestParam(defaultValue = "6") @Min(value = 1, message = "Số lượng từ 1 đến 12")
+            @Max(value = 12, message = "Số lượng từ 1 đến 12") int kichThuoc) {
+        return danhGiaService.noiBat(kichThuoc);
+    }
+
     @GetMapping("/api/san-pham/{slug}/danh-gia")
     PageResponse<DanhGiaDto.CongKhai> cuaSanPham(
             @PathVariable String slug,

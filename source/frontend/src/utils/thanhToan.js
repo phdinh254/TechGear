@@ -25,14 +25,7 @@ export function chonGiaoDienKetQua(kq) {
   return 'cho_xu_ly';
 }
 
-// ---- Trang thanh toán nhúng PayOS (/thanh-toan/:maDonHang) ----
-
-const LINK_NHUNG = /^https:\/\/pay\.payos\.vn\/web\/[0-9a-fA-F]{32}\/?$/;
-
-/** Link PayOS thật nhúng được (thư viện payos-checkout chỉ nhận dạng này); giả lập dev thì chuyển hướng thẳng. */
-export function laLinkNhung(url) {
-  return typeof url === 'string' && LINK_NHUNG.test(url);
-}
+// ---- Trang thanh toán (/thanh-toan/:maDonHang) ----
 
 /** Số giây còn lại tới hạn thanh toán (làm tròn xuống, không âm). */
 export function giayConLai(hetHanIso, bayGio = Date.now()) {
@@ -53,4 +46,22 @@ export function chonHanhDongKhiMo(daNho, ketQua) {
   if (ketQua.trangThai === 'cho_xu_ly') return 'dung_lai';
   if (ketQua.trangThai === 'thanh_cong') return 'sang_ket_qua';
   return 'tao_moi';
+}
+
+// ---- Trang thanh toán bằng mã QR ----
+
+/** Tên ngân hàng theo mã BIN Napas của tài khoản nhận (PayOS trả "bin"); không có trong danh sách thì hiện mã. */
+const NGAN_HANG = {
+  970422: 'MB Bank (Quân Đội)', 970436: 'Vietcombank', 970407: 'Techcombank', 970416: 'ACB', 970418: 'BIDV',
+  970415: 'VietinBank', 970432: 'VPBank', 970423: 'TPBank', 970403: 'Sacombank', 970405: 'Agribank', 970448: 'OCB',
+  970441: 'VIB', 970426: 'MSB', 970443: 'SHB', 970437: 'HDBank', 970454: 'Viet Capital Bank', 970429: 'SCB',
+  970431: 'Eximbank', 970440: 'SeABank', 970449: 'LPBank', 970425: 'ABBANK', 970427: 'VietABank', 970428: 'Nam A Bank',
+  970400: 'Saigonbank', 970452: 'KienlongBank', 970430: 'PG Bank', 970419: 'NCB', 970433: 'VietBank', 970438: 'BaoViet Bank',
+  970409: 'BacABank', 970412: 'PVcomBank', 970414: 'MBV', 970439: 'Public Bank', 970457: 'Woori Bank', 970458: 'UOB',
+  971005: 'ViettelMoney', 971011: 'VNPT Money', 963388: 'TIMO', 546034: 'CAKE by VPBank', 546035: 'Ubank by VPBank',
+};
+
+export function tenNganHang(bin) {
+  if (!bin) return 'Ngân hàng nhận';
+  return NGAN_HANG[Number(bin)] || `Mã ngân hàng ${bin}`;
 }

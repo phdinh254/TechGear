@@ -30,7 +30,9 @@ class SanPhamRepository {
                            AND bt.deleted_at IS NULL AND bt.so_luong_ton > 0) AS con_hang
             """;
 
-    record DieuKien(List<String> tuKhoas, String danhMuc, List<String> thuongHieus, Long giaTu, Long giaDen) {
+    /** @param khuyenMai chỉ lấy sản phẩm đang giảm giá (giá gốc lớn hơn giá bán) */
+    record DieuKien(List<String> tuKhoas, String danhMuc, List<String> thuongHieus, Long giaTu, Long giaDen,
+                    boolean khuyenMai) {
     }
 
     record TrangKetQua(List<SanPhamTomTat> noiDung, long tongSoPhanTu) {
@@ -57,6 +59,9 @@ class SanPhamRepository {
                     .append(" AND bg.deleted_at IS NULL AND bg.gia_ban BETWEEN :giaTu AND :giaDen)");
             thamSo.put("giaTu", dk.giaTu() == null ? 0L : dk.giaTu());
             thamSo.put("giaDen", dk.giaDen() == null ? Long.MAX_VALUE : dk.giaDen());
+        }
+        if (dk.khuyenMai()) {
+            where.append(" AND sp.gia_goc > sp.gia_ban");
         }
 
         long tong = jdbc.sql("SELECT count(*) " + TU_BANG + where).params(thamSo).query(Long.class).single();
