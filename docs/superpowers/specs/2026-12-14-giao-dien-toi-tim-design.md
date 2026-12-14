@@ -50,3 +50,6 @@ Giá trị màu chính xác có thể tinh chỉnh khi xem thực tế, miễn �
 
 ## Kiểm tra
 `npm run build` thành công; mở từng trang trong phạm vi ở desktop và mobile (Chrome) để soát chữ chìm / khối trắng; trang `/admin` vẫn sáng; luồng thêm giỏ → thanh toán chạy được.
+
+## Cập nhật 2026-12-14: chuyển sang nền sáng
+Người dùng thích nền sáng hơn → giữ tông tím và bố cục mới, đổi nền sang trắng / xám tím rất nhạt (`--bg` #f8f7fc, `--surface` #fff, chữ `--ink` #15112e). Gradient tím → xanh giữ cho nút chính, logo, menu đang chọn. Thanh thông báo và footer dùng tím than. Hero: cảnh sản phẩm cắt từ `docs/ytuong.png` (`public/images/hero-san-khau.jpg`) đặt trong khung tối bo góc bên phải, thẻ sản phẩm nổi bật nổi ở góc dưới trái khung. File giao diện: `styles/theme-tim.css` (thay `theme-dark.css`).
