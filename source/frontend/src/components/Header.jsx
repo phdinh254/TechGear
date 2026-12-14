@@ -23,7 +23,8 @@ function Logo() {
   );
 }
 
-function AnnouncementBar() {
+/** Thanh trên cùng: thông tin giao hàng | ô tìm kiếm (mở bảng tìm kiếm của header) + tra cứu đơn. */
+function AnnouncementBar({ moTim, onTimKiem }) {
   const caiDat = useCaiDat();
   const nguong = Number(caiDat.mien_phi_van_chuyen_tu);
   return (
@@ -35,7 +36,13 @@ function AnnouncementBar() {
           <span className="announcement-sep" aria-hidden="true">·</span>
           <span className="announcement-extra">COD hoặc chuyển khoản qua PayOS</span>
         </p>
-        <Link to="/tra-cuu-don-hang" className="announcement-link">Tra cứu đơn hàng</Link>
+        <div className="announcement-right">
+          <button type="button" className="announcement-search" onClick={onTimKiem} aria-label="Tìm kiếm sản phẩm" aria-expanded={moTim}>
+            <Icon name="search" size={15} />
+            <span aria-hidden="true">Tìm kiếm sản phẩm...</span>
+          </button>
+          <Link to="/tra-cuu-don-hang" className="announcement-link">Tra cứu đơn hàng</Link>
+        </div>
       </div>
     </div>
   );
@@ -341,7 +348,7 @@ export default function Header() {
 
   return (
     <>
-      <AnnouncementBar />
+      <AnnouncementBar moTim={moTim} onTimKiem={() => setMoTim((v) => !v)} />
       <header className={`header${cuon ? ' is-scrolled' : ''}${moMega || moTim ? ' is-open' : ''}`}>
         <div className="container header-inner">
           <button type="button" className="icon-btn header-burger" onClick={() => setMoDrawer(true)} aria-label="Mở menu">
@@ -375,8 +382,7 @@ export default function Header() {
 
           <div className="header-actions">
             <button type="button" className="icon-btn header-search" onClick={() => setMoTim((v) => !v)} aria-label="Tìm kiếm" aria-expanded={moTim}>
-              <Icon name="search" size={20} />
-              <span className="header-search-text" aria-hidden="true">Tìm kiếm sản phẩm...</span>
+              <Icon name="search" size={22} />
             </button>
             {/* Chưa đăng nhập: ProtectedRoute chuyển sang trang đăng nhập rồi quay lại trang yêu thích */}
             <Link to="/tai-khoan/yeu-thich" className="icon-btn wishlist-btn" aria-label={`Sản phẩm yêu thích${soYeuThich ? `, ${soYeuThich} sản phẩm` : ''}`}>

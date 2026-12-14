@@ -43,12 +43,14 @@
 .main-nav a svg { transition: transform var(--dur) var(--ease-out); }
 .nav-mega { display: flex; align-items: center; height: 100%; }
 
-/* Ô tìm kiếm dạng viên thuốc (mở bảng tìm kiếm có gợi ý); màn hẹp chỉ còn icon */
-.header-search-text { display: none; }
-@media (min-width: 1280px) {
-  .header .header-search { display: inline-flex; align-items: center; justify-content: flex-start; gap: 10px; width: 220px; height: 42px; margin-right: 6px; padding: 0 16px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--muted); }
-  .header .header-search:hover { border-color: var(--ink); background: var(--surface); color: var(--ink); }
-  .header-search-text { display: inline; font-size: var(--fs-sm); }
+/* Ô tìm kiếm nằm trên thanh topbar (máy tính); màn hẹp dùng icon kính lúp trong header */
+.announcement-right { display: flex; align-items: center; gap: var(--sp-5); }
+.announcement-search { display: none; align-items: center; gap: 8px; width: 240px; height: 28px; padding: 0 12px; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: var(--r-pill); background: rgba(255, 255, 255, 0.07); color: rgba(255, 255, 255, 0.6); font-size: var(--fs-xs); text-align: left; transition: background var(--dur-fast), border-color var(--dur-fast), color var(--dur-fast); }
+.announcement-search svg { color: inherit; }
+.announcement-search:hover, .announcement-search[aria-expanded='true'] { border-color: rgba(255, 255, 255, 0.45); background: rgba(255, 255, 255, 0.12); color: #fff; }
+@media (min-width: 1024px) {
+  .announcement-search { display: inline-flex; }
+  .header .header-search { display: none; }
 }
 
 .header-actions { display: flex; align-items: center; gap: 2px; }
