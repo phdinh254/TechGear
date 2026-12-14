@@ -34,10 +34,10 @@
 
 /* Menu chính (theo ảnh tham chiếu): các mục sát nhau, mục đang chọn là viên thuốc nền nhạt + gạch chân */
 .main-nav { display: flex; align-items: center; gap: var(--sp-3); height: 100%; margin-right: auto; }
-.main-nav > a, .nav-mega > a { position: relative; display: inline-flex; align-items: center; gap: 4px; height: 40px; padding: 0 18px; border-radius: var(--r-pill); color: var(--text); font-size: var(--fs-sm); font-weight: 500; transition: color var(--dur-fast), background var(--dur-fast); }
+.main-nav > a, .nav-mega > a { position: relative; display: inline-flex; align-items: center; gap: 4px; height: 40px; padding: 0 18px; color: var(--text); font-size: var(--fs-sm); font-weight: 500; transition: color var(--dur-fast), background var(--dur-fast); }
 .main-nav > a::after, .nav-mega > a::after { content: ''; position: absolute; left: 22px; right: 22px; bottom: 4px; height: 2px; border-radius: 2px; background: var(--ink); transform: scaleX(0); transition: transform var(--dur) var(--ease-out); }
 .main-nav > a:hover, .nav-mega > a:hover, .main-nav a.active { color: var(--ink); }
-.main-nav a.active { background: var(--surface-2); font-weight: 600; }
+.main-nav a.active { font-weight: 600; }
 .main-nav > a:hover::after, .nav-mega > a:hover::after, .main-nav a.active::after { transform: scaleX(1); }
 .main-nav a svg { transition: transform var(--dur) var(--ease-out); }
 .nav-mega { display: flex; align-items: center; height: 100%; }
