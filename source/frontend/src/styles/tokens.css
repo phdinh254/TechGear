@@ -27,6 +27,10 @@
   --accent-100: #efe9e2;
   --accent-50: #f8f4ef;
   --accent-rgb: 207, 197, 186;
+  /* Điểm nhấn đỏ đô: chỉ dùng cho nút hành động chính (mua, đăng nhập, thanh toán) */
+  --cta: #7a1e2c;
+  --cta-hover: #611521;
+  --cta-rgb: 122, 30, 44;
 
   /* Trung tính (ấm, khớp nền trắng ngà) */
   --ink: #010002;        /* tiêu đề */
