@@ -21,8 +21,8 @@ function Logo() {
   );
 }
 
-/** Thanh trên cùng: thông tin giao hàng | ô tìm kiếm (mở bảng tìm kiếm của header) + tra cứu đơn. */
-function AnnouncementBar({ moTim, onTimKiem }) {
+/** Thanh trên cùng: thông tin giao hàng | tra cứu đơn. */
+function AnnouncementBar() {
   const caiDat = useCaiDat();
   const nguong = Number(caiDat.mien_phi_van_chuyen_tu);
   return (
@@ -34,13 +34,7 @@ function AnnouncementBar({ moTim, onTimKiem }) {
           <span className="announcement-sep" aria-hidden="true">·</span>
           <span className="announcement-extra">COD hoặc chuyển khoản qua PayOS</span>
         </p>
-        <div className="announcement-right">
-          <button type="button" className="announcement-search" onClick={onTimKiem} aria-label="Tìm kiếm sản phẩm" aria-expanded={moTim}>
-            <Icon name="search" size={15} />
-            <span aria-hidden="true">Tìm kiếm sản phẩm...</span>
-          </button>
-          <Link to="/tra-cuu-don-hang" className="announcement-link">Tra cứu đơn hàng</Link>
-        </div>
+        <Link to="/tra-cuu-don-hang" className="announcement-link">Tra cứu đơn hàng</Link>
       </div>
     </div>
   );
@@ -344,7 +338,7 @@ export default function Header() {
 
   return (
     <>
-      <AnnouncementBar moTim={moTim} onTimKiem={() => setMoTim((v) => !v)} />
+      <AnnouncementBar />
       <header className={`header${cuon ? ' is-scrolled' : ''}${moMega || moTim ? ' is-open' : ''}`}>
         <div className="container header-inner">
           <button type="button" className="icon-btn header-burger" onClick={() => setMoDrawer(true)} aria-label="Mở menu">
