@@ -95,11 +95,11 @@ function Hero({ noiBat, dangTai }) {
                   aria-hidden={!dangChon}
                   inert={dangChon ? undefined : ''}
                 >
-                  <Link to={`/san-pham/${sp.slug}`} className="hero-caption">
+                  <Link to={`/san-pham/${sp.slug}`} className="hero-caption" title={sp.ten}>
                     <span className="hero-caption-thumb"><ProductMedia src={sp.anhChinh} ten={sp.ten} size="sm" loading="lazy" /></span>
                     <span className="hero-caption-text">
                       <span className="hero-caption-brand">{sp.tenThuongHieu || 'Nổi bật'}{giam > 0 && <em>-{giam}%</em>}</span>
-                      <strong>{sp.ten}</strong>
+                      <strong>{sp.ten.split(' – ')[0]}</strong>
                       <Price giaBan={sp.giaBan} giaGoc={sp.giaGoc} size="md" />
                     </span>
                   </Link>

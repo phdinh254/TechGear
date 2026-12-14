@@ -174,3 +174,11 @@
   .logo-mark { width: 30px; height: 30px; }
   .logo-text { font-size: 0.95rem; }
 }
+
+/* Máy tính: logo | menu (giữa khoảng trống) | cụm icon – xếp liền nhau để menu không bao giờ đè lên ô tìm kiếm */
+@media (min-width: 1024px) {
+  .header-inner { display: flex; gap: var(--sp-4); }
+  .main-nav { margin-inline: auto; gap: 0; }
+  .main-nav > a, .nav-mega > a { padding: 0 12px; }
+  .main-nav > a::after, .nav-mega > a::after { left: 16px; right: 16px; }
+}
