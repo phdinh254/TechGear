@@ -401,7 +401,7 @@ export default function Header() {
         </div>
         {moTim && <SearchPanel onClose={() => setMoTim(false)} />}
       </header>
-      {(moMega || moTim) && <div className="header-scrim" onClick={() => { setMoMega(false); setMoTim(false); }} aria-hidden="true" />}
+      {moTim && <div className="header-scrim" onClick={() => setMoTim(false)} aria-hidden="true" />}
       <MobileDrawer mo={moDrawer} onClose={() => setMoDrawer(false)} danhMucs={danhMucs} nguoiDung={nguoiDung} dangXuat={dangXuat} />
     </>
   );

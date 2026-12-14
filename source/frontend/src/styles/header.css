@@ -37,9 +37,8 @@
 .main-nav > a, .nav-mega > a { position: relative; display: inline-flex; align-items: center; gap: 4px; height: 40px; padding: 0 14px; border-radius: var(--r-pill); color: var(--text); font-size: var(--fs-sm); font-weight: 500; transition: color var(--dur-fast), background var(--dur-fast); }
 .main-nav > a::after, .nav-mega > a::after { content: ''; position: absolute; left: 18px; right: 18px; bottom: 4px; height: 2px; border-radius: 2px; background: var(--ink); transform: scaleX(0); transition: transform var(--dur) var(--ease-out); }
 .main-nav > a:hover, .nav-mega > a:hover, .main-nav a.active { color: var(--ink); }
-.main-nav > a:hover { background: var(--surface-2); }
 .main-nav a.active { background: var(--surface-2); font-weight: 600; }
-.main-nav a.active::after { transform: scaleX(1); }
+.main-nav > a:hover::after, .nav-mega > a:hover::after, .main-nav a.active::after { transform: scaleX(1); }
 .main-nav a svg { transition: transform var(--dur) var(--ease-out); }
 .nav-mega { display: flex; align-items: center; height: 100%; }
 
