@@ -81,16 +81,9 @@ function Hero({ noiBat, dangTai }) {
           onFocus={() => setTamDung(true)}
           onBlur={() => setTamDung(false)}
         >
-          <span className="hero-arc" aria-hidden="true" />
-          <span className="hero-podium" aria-hidden="true" />
-          {dangTai ? (
-            <div className="hero-slide is-active"><span className="hero-orb skeleton skeleton-dark" /></div>
-          ) : soSlide === 0 ? (
-            <div className="hero-slide is-active">
-              <span className="hero-orb hero-orb-empty"><Icon name="headphones" size={120} strokeWidth={1} /></span>
-            </div>
-          ) : (
-            slides.map((sp, i) => {
+          {/* Cảnh sản phẩm cắt từ ảnh ý tưởng docs/ytuong.png */}
+          <img className="hero-scene" src="/images/hero-san-khau.jpg" alt="" width="982" height="640" fetchpriority="high" />
+          {!dangTai && slides.map((sp, i) => {
               const giam = phanTramGiam(sp.giaBan, sp.giaGoc);
               const dangChon = i === chon;
               return (
@@ -103,18 +96,17 @@ function Hero({ noiBat, dangTai }) {
                   aria-hidden={!dangChon}
                   inert={dangChon ? undefined : ''}
                 >
-                  <Link to={`/san-pham/${sp.slug}`} className="hero-orb" tabIndex={-1} aria-hidden="true">
-                    <ProductMedia src={sp.anhChinh} ten={sp.ten} size="xl" loading={i === 0 ? 'eager' : 'lazy'} />
-                  </Link>
                   <Link to={`/san-pham/${sp.slug}`} className="hero-caption">
-                    <span className="hero-caption-brand">{sp.tenThuongHieu || 'Nổi bật'}{giam > 0 && <em>-{giam}%</em>}</span>
-                    <strong>{sp.ten}</strong>
-                    <Price giaBan={sp.giaBan} giaGoc={sp.giaGoc} size="md" />
+                    <span className="hero-caption-thumb"><ProductMedia src={sp.anhChinh} ten={sp.ten} size="sm" loading="lazy" /></span>
+                    <span className="hero-caption-text">
+                      <span className="hero-caption-brand">{sp.tenThuongHieu || 'Nổi bật'}{giam > 0 && <em>-{giam}%</em>}</span>
+                      <strong>{sp.ten}</strong>
+                      <Price giaBan={sp.giaBan} giaGoc={sp.giaGoc} size="md" />
+                    </span>
                   </Link>
                 </div>
               );
-            })
-          )}
+            })}
         </div>
 
         {soSlide > 1 && (
