@@ -20,11 +20,11 @@
 }
 .header.is-scrolled, .header.is-open { border-bottom-color: var(--line); background: rgba(255, 255, 255, 0.97); }
 .header.is-scrolled { box-shadow: 0 8px 24px -18px rgba(11, 18, 32, 0.35); }
-.header-inner { display: flex; align-items: center; gap: var(--sp-8); height: var(--header-h); transition: height var(--dur) var(--ease-out); }
+.header-inner { display: flex; align-items: center; gap: var(--sp-5); height: var(--header-h); transition: height var(--dur) var(--ease-out); }
 .header.is-scrolled .header-inner { height: 64px; }
 .header-burger { display: none; margin-left: -8px; }
 
-.logo { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); flex: none; }
+.logo { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); flex: none; }
 .logo-mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--blue-500); color: #fff; transition: transform var(--dur) var(--ease-out); }
 .logo-mark svg { width: 24px; height: 24px; }
 .logo-dot { fill: var(--blue-500); }
@@ -32,17 +32,27 @@
 .logo-text { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.03em; }
 .logo-text span { color: var(--blue-500); }
 
-.main-nav { display: flex; align-items: stretch; gap: var(--sp-2); height: 100%; margin-right: auto; }
-.main-nav > a, .nav-mega > a { position: relative; display: inline-flex; align-items: center; gap: 4px; padding: 0 12px; color: var(--text); font-size: var(--fs-sm); font-weight: 500; }
-.main-nav > a::after, .nav-mega > a::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 18px; height: 2px; border-radius: 2px; background: var(--blue-500); transform: scaleX(0); transform-origin: left; transition: transform var(--dur) var(--ease-out); }
-.header.is-scrolled .main-nav > a::after, .header.is-scrolled .nav-mega > a::after { bottom: 14px; }
+/* Menu chính (theo ảnh tham chiếu): các mục sát nhau, mục đang chọn là viên thuốc nền nhạt + gạch chân */
+.main-nav { display: flex; align-items: center; gap: 2px; height: 100%; margin-right: auto; }
+.main-nav > a, .nav-mega > a { position: relative; display: inline-flex; align-items: center; gap: 4px; height: 40px; padding: 0 14px; border-radius: var(--r-pill); color: var(--text); font-size: var(--fs-sm); font-weight: 500; transition: color var(--dur-fast), background var(--dur-fast); }
+.main-nav > a::after, .nav-mega > a::after { content: ''; position: absolute; left: 18px; right: 18px; bottom: 4px; height: 2px; border-radius: 2px; background: var(--ink); transform: scaleX(0); transition: transform var(--dur) var(--ease-out); }
 .main-nav > a:hover, .nav-mega > a:hover, .main-nav a.active { color: var(--ink); }
-.main-nav > a:hover::after, .nav-mega > a:hover::after, .main-nav a.active::after { transform: scaleX(1); }
+.main-nav > a:hover { background: var(--surface-2); }
+.main-nav a.active { background: var(--surface-2); font-weight: 600; }
+.main-nav a.active::after { transform: scaleX(1); }
 .main-nav a svg { transition: transform var(--dur) var(--ease-out); }
-.nav-mega { display: flex; }
+.nav-mega { display: flex; align-items: center; height: 100%; }
 
-.header-actions { display: flex; align-items: center; gap: 4px; }
-.header-login { margin-left: var(--sp-2); white-space: nowrap; }
+/* Ô tìm kiếm dạng viên thuốc (mở bảng tìm kiếm có gợi ý); màn hẹp chỉ còn icon */
+.header-search-text { display: none; }
+@media (min-width: 1280px) {
+  .header .header-search { display: inline-flex; align-items: center; justify-content: flex-start; gap: 10px; width: 220px; height: 42px; margin-right: 6px; padding: 0 16px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--muted); }
+  .header .header-search:hover { border-color: var(--ink); background: var(--surface); color: var(--ink); }
+  .header-search-text { display: inline; font-size: var(--fs-sm); }
+}
+
+.header-actions { display: flex; align-items: center; gap: 2px; }
+.header-login { margin-left: 6px; white-space: nowrap; }
 .cart-btn .cart-count, .wishlist-btn .cart-count { position: absolute; top: 3px; right: 1px; display: grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: var(--r-pill); background: var(--blue-500); color: #fff; font-size: 0.66rem; font-weight: 700; line-height: 1; box-shadow: 0 0 0 2px #fff; }
 .cart-btn.is-bump .cart-count { animation: bump 450ms var(--ease-out); }
 .cart-btn.is-bump svg { animation: wiggle 450ms var(--ease-out); }
@@ -122,12 +132,9 @@
 .drawer-label { margin: var(--sp-5) 12px var(--sp-2); color: var(--muted); font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
 .drawer-foot { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); padding: var(--sp-4) var(--sp-5) calc(var(--sp-4) + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
 
-/* Máy tính: logo | menu chính giữa | cụm icon – hai cột bên bằng nhau nên menu luôn ở giữa trang */
+/* Máy tính: logo | menu (giữa khoảng trống còn lại) | cụm icon – xếp liền nhau nên menu không bao giờ đè lên ô tìm kiếm */
 @media (min-width: 1024px) {
-  .header-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
-  .logo { justify-self: start; }
-  .main-nav { margin-right: 0; justify-content: center; }
-  .header-actions { justify-self: end; }
+  .main-nav { margin-inline: auto; }
 }
 
 @media (max-width: 1023px) {
