@@ -1,3 +1,30 @@
+import { useEffect, useRef, useState } from 'react';
+import { useToast } from '../../context/ToastContext.jsx';
+
+/** Client ID của OAuth client "Web application" trên Google Cloud Console (biến môi trường lúc build). */
+const CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID;
+
+let dangTaiThuVien = null;
+
+/** Tải thư viện Google Identity Services một lần cho cả ứng dụng. */
+function taiThuVienGoogle() {
+  if (window.google?.accounts?.id) return Promise.resolve();
+  if (!dangTaiThuVien) {
+    dangTaiThuVien = new Promise((xong, loi) => {
+      const script = document.createElement('script');
+      script.src = 'https://accounts.google.com/gsi/client';
+      script.async = true;
+      script.onload = xong;
+      script.onerror = () => {
+        dangTaiThuVien = null;
+        loi(new Error('Không tải được thư viện Google'));
+      };
+      document.head.appendChild(script);
+    });
+  }
+  return dangTaiThuVien;
+}
+
 /** Logo "G" nhiều màu theo hướng dẫn thương hiệu của nút "Đăng nhập bằng Google". */
 function GoogleLogo() {
   return (
@@ -10,11 +37,54 @@ function GoogleLogo() {
   );
 }
 
-export default function GoogleButton({ onClick, children = 'Tiếp tục với Google', disabled }) {
-  return (
-    <button type="button" className="btn btn-outline btn-lg btn-block btn-google" onClick={onClick} disabled={disabled}>
-      <GoogleLogo />
-      {children}
-    </button>
-  );
+/**
+ * Nút "Tiếp tục với Google": dùng nút chính thức của Google Identity Services (bắt buộc để nhận ID token).
+ * onCredential(credential) được gọi với ID token sau khi người dùng chọn tài khoản trong cửa sổ Google.
+ * text: 'continue_with' | 'signin_with' | 'signup_with'.
+ * Chưa cấu hình Client ID hoặc không tải được thư viện Google: hiện nút thay thế, bấm vào thì báo lý do.
+ */
+export default function GoogleButton({ onCredential, text = 'continue_with', disabled }) {
+  const toast = useToast();
+  const khung = useRef(null);
+  const goiLai = useRef(onCredential);
+  goiLai.current = onCredential;
+  const [khongDung, setKhongDung] = useState(!CLIENT_ID);
+
+  useEffect(() => {
+    if (!CLIENT_ID) return undefined;
+    let huy = false;
+    taiThuVienGoogle()
+      .then(() => {
+        if (huy || !khung.current) return;
+        window.google.accounts.id.initialize({
+          client_id: CLIENT_ID,
+          callback: (phanHoi) => goiLai.current?.(phanHoi.credential),
+          ux_mode: 'popup',
+        });
+        khung.current.replaceChildren();
+        window.google.accounts.id.renderButton(khung.current, {
+          type: 'standard',
+          theme: 'outline',
+          size: 'large',
+          shape: 'pill',
+          text,
+          locale: 'vi',
+          logo_alignment: 'center',
+          width: Math.min(400, Math.max(200, khung.current.offsetWidth || 400)),
+        });
+      })
+      .catch(() => { if (!huy) setKhongDung(true); });
+    return () => { huy = true; };
+  }, [text]);
+
+  if (khongDung) {
+    const lyDo = CLIENT_ID ? 'Không tải được Google, vui lòng kiểm tra kết nối mạng' : 'Đăng nhập bằng Google chưa được cấu hình';
+    return (
+      <button type="button" className="btn btn-outline btn-lg btn-block btn-google" onClick={() => toast.hien(lyDo, { loai: 'info' })} disabled={disabled}>
+        <GoogleLogo />
+        Tiếp tục với Google
+      </button>
+    );
+  }
+  return <div ref={khung} className={`google-btn${disabled ? ' is-disabled' : ''}`} aria-busy={disabled || undefined} />;
 }

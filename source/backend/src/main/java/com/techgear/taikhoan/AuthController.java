@@ -34,6 +34,12 @@ class AuthController {
         return taiKhoanService.dangNhap(req, http.getRemoteAddr());
     }
 
+    /** Đăng nhập / đăng ký bằng Google: nhận ID token từ nút Google Identity Services ở frontend. */
+    @PostMapping("/google")
+    XacThucResponse dangNhapGoogle(@Valid @RequestBody DangNhapGoogleRequest req) {
+        return taiKhoanService.dangNhapGoogle(req);
+    }
+
     @PostMapping("/quen-mat-khau")
     ThongBao quenMatKhau(@Valid @RequestBody QuenMatKhauRequest req, HttpServletRequest http) {
         datLaiMatKhauService.quenMatKhau(req.email(), http.getRemoteAddr());

@@ -31,7 +31,7 @@ export function PasswordHints({ matKhau }) {
 }
 
 export default function RegisterPage() {
-  const { dangKy } = useAuth();
+  const { dangKy, dangNhapGoogle } = useAuth();
   const toast = useToast();
   const navigate = useNavigate();
   const location = useLocation();
@@ -59,6 +59,22 @@ export default function RegisterPage() {
     } catch (err) {
       setLoi(layThongBaoLoi(err));
       setLoiTruong(err.response?.data?.loi || {});
+    } finally {
+      setDangGui(false);
+    }
+  };
+
+  /** Email Google chưa có tài khoản thì backend tự tạo; đã có thì đăng nhập vào tài khoản đó. */
+  const dangKyBangGoogle = async (credential) => {
+    setLoi('');
+    setLoiTruong({});
+    setDangGui(true);
+    try {
+      await dangNhapGoogle(credential);
+      toast.hien('Đăng nhập bằng Google thành công. Chào mừng bạn!');
+      navigate(location.state?.tu || '/', { replace: true });
+    } catch (err) {
+      setLoi(layThongBaoLoi(err));
     } finally {
       setDangGui(false);
     }
@@ -98,8 +114,7 @@ export default function RegisterPage() {
         </button>
       </form>
       <div className="auth-divider"><span>hoặc</span></div>
-      {/* Backend chưa có API đăng nhập Google: báo cho người dùng thay vì để nút không phản hồi */}
-      <GoogleButton onClick={() => toast.hien('Đăng ký bằng Google đang được phát triển', { loai: 'info' })} />
+      <GoogleButton text="signup_with" onCredential={dangKyBangGoogle} disabled={dangGui} />
     </AuthLayout>
   );
 }

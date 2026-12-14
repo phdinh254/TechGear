@@ -9,7 +9,7 @@ import GoogleButton from '../components/ui/GoogleButton.jsx';
 import PasswordInput from '../components/ui/PasswordInput.jsx';
 
 export default function LoginPage() {
-  const { dangNhap } = useAuth();
+  const { dangNhap, dangNhapGoogle } = useAuth();
   const toast = useToast();
   const navigate = useNavigate();
   const location = useLocation();
@@ -23,6 +23,20 @@ export default function LoginPage() {
     setDangGui(true);
     try {
       await dangNhap(form.email, form.matKhau);
+      toast.hien('Đăng nhập thành công');
+      navigate(location.state?.tu || '/', { replace: true });
+    } catch (err) {
+      setLoi(layThongBaoLoi(err));
+    } finally {
+      setDangGui(false);
+    }
+  };
+
+  const dangNhapBangGoogle = async (credential) => {
+    setLoi('');
+    setDangGui(true);
+    try {
+      await dangNhapGoogle(credential);
       toast.hien('Đăng nhập thành công');
       navigate(location.state?.tu || '/', { replace: true });
     } catch (err) {
@@ -63,8 +77,7 @@ export default function LoginPage() {
         </button>
       </form>
       <div className="auth-divider"><span>hoặc</span></div>
-      {/* Backend chưa có API đăng nhập Google: báo cho người dùng thay vì để nút không phản hồi */}
-      <GoogleButton onClick={() => toast.hien('Đăng nhập bằng Google đang được phát triển', { loai: 'info' })} />
+      <GoogleButton text="signin_with" onCredential={dangNhapBangGoogle} disabled={dangGui} />
     </AuthLayout>
   );
 }

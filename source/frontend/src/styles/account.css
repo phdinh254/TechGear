@@ -134,3 +134,5 @@
   .contact-grid { grid-template-columns: 1fr; }
   .contact-card { padding: var(--sp-6); }
 }
+.google-btn { display: flex; justify-content: center; min-height: 44px; }
+.google-btn.is-disabled { opacity: 0.55; pointer-events: none; }

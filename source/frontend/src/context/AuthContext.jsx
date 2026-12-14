@@ -33,6 +33,9 @@ export function AuthProvider({ children }) {
 
   const dangKy = useCallback(async (duLieu) => luuPhien(await authApi.dangKy(duLieu)), [luuPhien]);
 
+  /** Đăng nhập (hoặc tạo tài khoản nếu email chưa có) bằng ID token Google. */
+  const dangNhapGoogle = useCallback(async (credential) => luuPhien(await authApi.dangNhapGoogle(credential)), [luuPhien]);
+
   const dangXuat = useCallback(() => {
     localStorage.removeItem(TOKEN_KEY);
     setNguoiDung(null);
@@ -47,10 +50,11 @@ export function AuthProvider({ children }) {
       laQuanTri: nguoiDung?.vaiTro === 'quan_tri',
       dangNhap,
       dangKy,
+      dangNhapGoogle,
       dangXuat,
       capNhatNguoiDung,
     }),
-    [nguoiDung, dangTai, dangNhap, dangKy, dangXuat, capNhatNguoiDung],
+    [nguoiDung, dangTai, dangNhap, dangKy, dangNhapGoogle, dangXuat, capNhatNguoiDung],
   );
 
   return <AuthContext.Provider value={giaTri}>{children}</AuthContext.Provider>;

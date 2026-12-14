@@ -26,18 +26,20 @@ public class TaiKhoanService {
     private final JwtService jwtService;
     private final GioiHanSoLan gioiHanSoLan;
     private final LuuAnhService luuAnhService;
+    private final XacMinhGoogle xacMinhGoogle;
     private final Clock clock;
     /** Băm giả: email không tồn tại vẫn so khớp BCrypt để thời gian phản hồi không lộ email nào đã đăng ký. */
     private final String bamGia;
 
     public TaiKhoanService(NguoiDungRepository nguoiDungRepository, PasswordEncoder passwordEncoder,
                            JwtService jwtService, GioiHanSoLan gioiHanSoLan, LuuAnhService luuAnhService,
-                           Clock clock) {
+                           XacMinhGoogle xacMinhGoogle, Clock clock) {
         this.nguoiDungRepository = nguoiDungRepository;
         this.passwordEncoder = passwordEncoder;
         this.jwtService = jwtService;
         this.gioiHanSoLan = gioiHanSoLan;
         this.luuAnhService = luuAnhService;
+        this.xacMinhGoogle = xacMinhGoogle;
         this.clock = clock;
         this.bamGia = passwordEncoder.encode("mat-khau-gia-0123456789");
     }
@@ -74,6 +76,36 @@ public class TaiKhoanService {
         }
         gioiHanSoLan.xoa(khoa);
         return xacThuc(n);
+    }
+
+    /**
+     * Đăng nhập bằng Google: email đã có tài khoản thì đăng nhập vào tài khoản đó (Google đã xác minh email
+     * nên chính chủ), chưa có thì tạo tài khoản khách hàng mới với mật khẩu ngẫu nhiên không ai biết –
+     * muốn đăng nhập bằng mật khẩu sau này thì dùng "Quên mật khẩu".
+     */
+    @Transactional
+    public XacThucResponse dangNhapGoogle(DangNhapGoogleRequest req) {
+        XacMinhGoogle.ThongTinGoogle google = xacMinhGoogle.xacMinh(req.credential());
+        if (!google.daXacMinhEmail()) {
+            throw ApiException.chuaXacThuc("Email Google chưa được xác minh");
+        }
+        String email = chuanHoaEmail(google.email());
+        NguoiDung n = nguoiDungRepository.findByEmail(email).orElseGet(() -> taoTaiKhoanGoogle(email, google.hoTen()));
+        if (n.getTrangThai() == NguoiDung.TrangThai.bi_khoa) {
+            throw ApiException.khongCoQuyen("Tài khoản đã bị khóa");
+        }
+        return xacThuc(n);
+    }
+
+    private NguoiDung taoTaiKhoanGoogle(String email, String hoTenGoogle) {
+        String hoTen = hoTenGoogle == null || hoTenGoogle.isBlank() ? email.substring(0, email.indexOf('@')) : hoTenGoogle.trim();
+        NguoiDung n = new NguoiDung();
+        n.setHoTen(hoTen.length() > 100 ? hoTen.substring(0, 100) : hoTen);
+        n.setEmail(email);
+        byte[] ngauNhien = new byte[32];
+        new java.security.SecureRandom().nextBytes(ngauNhien);
+        n.setMatKhau(passwordEncoder.encode(java.util.Base64.getUrlEncoder().withoutPadding().encodeToString(ngauNhien)));
+        return nguoiDungRepository.save(n);
     }
 
     @Transactional(readOnly = true)
