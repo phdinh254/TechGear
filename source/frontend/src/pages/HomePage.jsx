@@ -61,7 +61,6 @@ function Hero({ noiBat, dangTai }) {
             <span className="hero-brand">Tech<span>Gear</span></span>
             <span className="hero-tagline">Nâng tầm trải nghiệm công nghệ <em>của bạn</em></span>
           </h1>
-          <p className="hero-lead">Phụ kiện chính hãng, thiết kế hiện đại, hiệu năng vượt trội cho mọi nhu cầu.</p>
           <div className="hero-actions">
             <Link to="/san-pham" className="btn btn-primary btn-lg"><Icon name="cart" size={20} /> Mua ngay <Icon name="arrowRight" size={18} /></Link>
             <Link to={LINK_KHUYEN_MAI} className="hero-explore">
