@@ -72,7 +72,7 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} {tenCuaHang}. Bảo lưu mọi quyền.</span>
+          <span>Copyright © {new Date().getFullYear()} {tenCuaHang}</span>
           <div className="footer-pay" aria-label="Phương thức thanh toán">
             <span>Thanh toán</span>
             <span className="pay-chip"><Icon name="wallet" size={16} /> COD</span>
