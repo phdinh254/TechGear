@@ -22,7 +22,6 @@ TechGear/
 │   ├── so-do-use-case/           9 sơ đồ use case (draw.io)
 │   ├── thiet-ke/                 Đặc tả, từ điển dữ liệu, đặc tả API, sơ đồ thiết kế
 │   └── nguon-anh-mau.md          Nguồn, tác giả, giấy phép ảnh dữ liệu mẫu
-├── postman/                      Bộ kiểm thử API (Postman/Newman)
 └── source/
     ├── backend/                  Spring Boot REST API (cổng 8080)
     └── frontend/                 React (cổng 5173)
@@ -177,7 +176,7 @@ mvn spring-boot:run         # tự bật profile dev (kết nối CSDL ở trên
 - Không chạy backend mà chỉ cần CSDL (VD để chấm/nộp bài): nạp `database/DB_TechGear.sql` vào CSDL trống, cách nạp ghi ở đầu file.
 - PayOS (chuyển khoản / quét VietQR): khách thanh toán ngay trên trang `/thanh-toan/<mã đơn>` (khung PayOS nhúng bằng
   `@payos/payos-checkout`, kèm đồng hồ 30 phút; tải lại trang dùng lại link cũ). Profile dev mặc định **giả lập** – bấm thanh toán là quay về trang kết quả với trạng thái
-  thành công, không cần tài khoản PayOS; webhook thử bằng Postman được ký bằng khóa checksum giả của dev.
+  thành công, không cần tài khoản PayOS.
   Dùng PayOS thật (PayOS không có sandbox): tạo kênh thanh toán ở my.payos.vn, đặt `PAYOS_CLIENT_ID`, `PAYOS_API_KEY`,
   `PAYOS_CHECKSUM_KEY` vào file `source/backend/.env` (đã .gitignore, không commit; có khóa thì tự tắt giả lập) và đăng ký webhook `https://<miền-backend>/api/thanh-toan/payos/webhook`.
   Chạy ở localhost PayOS không gọi được webhook, nhưng trang `/thanh-toan/ket-qua` vẫn tự hỏi PayOS nên đơn vẫn được ghi nhận.
@@ -191,7 +190,6 @@ Kiểm thử:
 |---|---|
 | `mvn test` | Unit test |
 | `mvn verify` | Unit test + kiểm thử tích hợp trên MySQL thật (Testcontainers, cần Docker) |
-| `npx -y newman@6 run postman/TechGear.postman_collection.json -e postman/TechGear.local.postman_environment.json` | Kiểm thử API bằng bộ Postman (chạy ở gốc repo, backend đang chạy). Có thể import 2 file này vào Postman để gọi thử |
 
 ### 3. Frontend
 

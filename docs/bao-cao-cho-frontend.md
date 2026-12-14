@@ -250,7 +250,7 @@ Thiết kế chuyển đổi cổng thanh toán: `docs/superpowers/specs/2026-11
 - PayOS không có sandbox. Muốn thử PayOS thật: tạo kênh thanh toán ở my.payos.vn, chạy backend với `PAYOS_CLIENT_ID`,
   `PAYOS_API_KEY`, `PAYOS_CHECKSUM_KEY` (có khóa thì tự tắt giả lập), thanh toán số tiền nhỏ bằng app ngân hàng.
 - Webhook cần địa chỉ HTTPS công khai (đăng ký ở my.payos.vn), trên máy cá nhân PayOS không gọi được về `localhost` – trang kết
-  quả vẫn tự hỏi PayOS nên đơn vẫn được ghi nhận. Thư mục Postman "05 Thanh toán" giả lập webhook đã ký bằng khóa dev.
+  quả vẫn tự hỏi PayOS nên đơn vẫn được ghi nhận.
 
 ## 9. Phase 8 – Đánh giá sản phẩm
 
@@ -345,10 +345,8 @@ Hạn chế đã biết (cố ý giữ, ghi lại để không bất ngờ):
 
 ## 13. Kiểm thử phía backend
 
-Mọi API ở trên đã có kiểm thử tự động (JUnit trên MySQL thật) và bộ Postman
-`postman/TechGear.postman_collection.json`. Có thể import bộ Postman cùng `postman/TechGear.local.postman_environment.json`
-để xem request và response mẫu của từng API: thư mục "01 Tài khoản" (29 request), "02 Sản phẩm" (16 request), "03 Giỏ hàng" (20 request), "04 Đơn hàng" (24 request), "05 Thanh toán" (15 request), "06 Đánh giá" (12 request), "07 Quản trị" (73 request, chạy một vòng từ tạo sản phẩm tới đơn hoàn thành, đánh giá được duyệt, thống kê).
-Bộ Postman gọi đủ cả 95 API của backend (đối chiếu với Swagger `/v3/api-docs`).
+Mọi API ở trên đã có kiểm thử tự động (JUnit trên MySQL thật). Xem request và response mẫu của từng API ở Swagger UI
+(`/swagger-ui.html`).
 
 ## 14. Liên hệ
 

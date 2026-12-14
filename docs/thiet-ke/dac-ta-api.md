@@ -12,7 +12,6 @@ Phiên bản: 1.0 (Phase 1 – khung, chờ duyệt) · Dữ liệu vào/ra chi 
   { "noiDung": [ ... ], "trang": 0, "kichThuoc": 12, "tongSoPhanTu": 57, "tongSoTrang": 5 }
   ```
 - Swagger UI: `http://localhost:8080/swagger-ui.html` · OpenAPI JSON: `/v3/api-docs`.
-- Kiểm thử: collection Postman `postman/TechGear.postman_collection.json`.
 
 ### Định dạng lỗi (mọi lỗi, kể cả 401/403)
 ```json
