@@ -64,3 +64,19 @@ cho mục đích thương mại. Thông số tổng hợp từ cùng các trang 
 | `ban-phim-co-khong-day-logitech-pop-keys` | https://www.logitech.com/en-us/shop/p/pop-keys-wireless-mechanical.920-010709 |
 | `ban-phim-gaming-logitech-g515-lightspeed-tkl` | https://www.logitech.com/en-us/shop/p/g515-tkl-wireless-keyboard |
 | `tai-nghe-logitech-zone-vibe-100` | https://www.logitech.com/en-us/shop/p/zone-vibe-100-wireless.981-001256 |
+
+## Ảnh sản phẩm đã tách nền
+
+88 ảnh sản phẩm đã được tách nền thành WebP trong suốt (`anh-tach-nen/`, tên `<slug>-<thứ tự>.webp`) bằng
+`tach-nen-anh.py` (thư viện rembg, mô hình `isnet-general-use`; 4 ảnh khó làm lại bằng `u2net`). Hai ảnh tách không
+đạt (`cu-sac-samsung-25w-1`, `sac-du-phong-xiaomi-20000-1`) giữ ảnh gốc. Ảnh Wikimedia dùng theo giấy phép ghi ở
+`docs/nguon-anh-mau.md`.
+
+Áp dụng cho một CSDL (sau khi đã có dữ liệu mẫu):
+
+```powershell
+Copy-Item data\anh-tach-nen\*.webp source\backend\uploads\san-pham\
+Get-Content data\anh-tach-nen.sql -Encoding UTF8 | docker exec -i techgear-mysql mysql --default-character-set=utf8mb4 -utechgear -ptechgear techgear
+```
+
+Tách nền lại (chạy trong container Python, không cần cài Python): xem chú thích đầu file `tach-nen-anh.py`.
