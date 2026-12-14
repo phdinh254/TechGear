@@ -362,7 +362,7 @@ export default function Header() {
                 onFocus={moMegaMenu}
                 onKeyDown={(e) => { if (e.key === 'Escape') setMoMega(false); }}
               >
-                Danh mục sản phẩm <Icon name="chevronDown" size={16} className={moMega ? 'rotate-180' : ''} />
+                Danh mục <Icon name="chevronDown" size={16} className={moMega ? 'rotate-180' : ''} />
               </NavLink>
               {moMega && danhMucs.length > 0 && (
                 <div onMouseEnter={moMegaMenu} onMouseLeave={dongMegaMenu} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setMoMega(false); }}>
