@@ -10,8 +10,6 @@ import { formatTien } from '../utils/format';
 import Icon, { iconTheoSlug } from './ui/Icon.jsx';
 import ProductMedia from './ui/ProductMedia.jsx';
 
-const LINK_KHUYEN_MAI = '/san-pham?khuyenMai=true&sapXep=giam_gia';
-
 function Logo() {
   return (
     <Link to="/" className="logo" aria-label="TechGear – Trang chủ">
@@ -334,8 +332,6 @@ export default function Header() {
     return () => document.body.classList.remove('no-scroll');
   }, [moDrawer, moTim]);
 
-  const dangXemKhuyenMai = pathname === '/san-pham' && new URLSearchParams(search).get('khuyenMai') === 'true';
-
   const moMegaMenu = () => { window.clearTimeout(henDongMega.current); setMoMega(true); };
   const dongMegaMenu = () => { henDongMega.current = window.setTimeout(() => setMoMega(false), 120); };
 
@@ -355,7 +351,6 @@ export default function Header() {
             <div className="nav-mega" onMouseEnter={moMegaMenu} onMouseLeave={dongMegaMenu}>
               <NavLink
                 to="/san-pham"
-                className={({ isActive }) => (isActive && !dangXemKhuyenMai ? 'active' : undefined)}
                 aria-expanded={moMega}
                 onFocus={moMegaMenu}
                 onKeyDown={(e) => { if (e.key === 'Escape') setMoMega(false); }}
@@ -368,15 +363,13 @@ export default function Header() {
                 </div>
               )}
             </div>
-            <Link to={LINK_KHUYEN_MAI} className={dangXemKhuyenMai ? 'active' : undefined} aria-current={dangXemKhuyenMai ? 'page' : undefined}>Khuyến mãi</Link>
             <NavLink to="/chinh-sach">Hỗ trợ</NavLink>
             <NavLink to="/lien-he">Liên hệ</NavLink>
           </nav>
 
           <div className="header-actions">
-            <button type="button" className="icon-btn header-search" onClick={() => setMoTim((v) => !v)} aria-label="Tìm kiếm" aria-expanded={moTim}>
-              <Icon name="search" size={20} />
-              <span className="header-search-text" aria-hidden="true">Tìm kiếm sản phẩm...</span>
+            <button type="button" className="icon-btn" onClick={() => setMoTim((v) => !v)} aria-label="Tìm kiếm" aria-expanded={moTim}>
+              <Icon name="search" size={22} />
             </button>
             {/* Chưa đăng nhập: ProtectedRoute chuyển sang trang đăng nhập rồi quay lại trang yêu thích */}
             <Link to="/tai-khoan/yeu-thich" className="icon-btn wishlist-btn" aria-label={`Sản phẩm yêu thích${soYeuThich ? `, ${soYeuThich} sản phẩm` : ''}`}>

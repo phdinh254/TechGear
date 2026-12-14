@@ -12,49 +12,38 @@
 
 .header {
   position: sticky; top: 0; z-index: var(--z-header);
-  background: rgba(255, 255, 255, 0.86);
+  background: rgba(255, 255, 255, 0.92);
   -webkit-backdrop-filter: saturate(180%) blur(14px);
   backdrop-filter: saturate(180%) blur(14px);
   border-bottom: 1px solid transparent;
   transition: border-color var(--dur), box-shadow var(--dur), background var(--dur);
 }
-.header { border-bottom-color: var(--line); }
-.header.is-scrolled, .header.is-open { border-bottom-color: var(--line); background: rgba(255, 255, 255, 0.96); }
-.header.is-scrolled { box-shadow: 0 10px 30px -20px rgba(46, 16, 101, 0.35); }
+.header.is-scrolled, .header.is-open { border-bottom-color: var(--line); background: rgba(255, 255, 255, 0.97); }
+.header.is-scrolled { box-shadow: 0 8px 24px -18px rgba(11, 18, 32, 0.35); }
 .header-inner { display: flex; align-items: center; gap: var(--sp-8); height: var(--header-h); transition: height var(--dur) var(--ease-out); }
 .header.is-scrolled .header-inner { height: 64px; }
 .header-burger { display: none; margin-left: -8px; }
 
 .logo { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); flex: none; }
-.logo-mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--grad); box-shadow: 0 6px 18px -6px rgba(var(--blue-rgb), 0.8); color: #fff; transition: transform var(--dur) var(--ease-out); }
+.logo-mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--blue-500); color: #fff; transition: transform var(--dur) var(--ease-out); }
 .logo-mark svg { width: 24px; height: 24px; }
-.logo-dot { fill: #67e8f9; }
+.logo-dot { fill: var(--blue-500); }
 .logo:hover .logo-mark { transform: rotate(-6deg); }
 .logo-text { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.03em; }
-.logo-text span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.logo-text span { color: var(--blue-500); }
 
-/* Menu chính: mục đang chọn là viên thuốc mờ + gạch chân gradient (theo ảnh ý tưởng) */
-.main-nav { display: flex; align-items: center; gap: var(--sp-1); height: 100%; margin-right: auto; }
-.main-nav > a, .nav-mega > a { position: relative; display: inline-flex; align-items: center; gap: 4px; height: 42px; padding: 0 16px; border-radius: var(--r-pill); color: var(--text); font-size: var(--fs-sm); font-weight: 500; transition: color var(--dur-fast), background var(--dur-fast); }
-.main-nav > a::after, .nav-mega > a::after { content: ''; position: absolute; left: 22px; right: 22px; bottom: 3px; height: 3px; border-radius: 3px; background: var(--grad); box-shadow: 0 0 10px rgba(var(--blue-rgb), 0.45); transform: scaleX(0); transition: transform var(--dur) var(--ease-out); }
+.main-nav { display: flex; align-items: stretch; gap: var(--sp-2); height: 100%; margin-right: auto; }
+.main-nav > a, .nav-mega > a { position: relative; display: inline-flex; align-items: center; gap: 4px; padding: 0 12px; color: var(--text); font-size: var(--fs-sm); font-weight: 500; }
+.main-nav > a::after, .nav-mega > a::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 18px; height: 2px; border-radius: 2px; background: var(--blue-500); transform: scaleX(0); transform-origin: left; transition: transform var(--dur) var(--ease-out); }
+.header.is-scrolled .main-nav > a::after, .header.is-scrolled .nav-mega > a::after { bottom: 14px; }
 .main-nav > a:hover, .nav-mega > a:hover, .main-nav a.active { color: var(--ink); }
-.main-nav a.active { background: rgba(var(--blue-rgb), 0.08); }
-.main-nav a.active::after { transform: scaleX(1); }
+.main-nav > a:hover::after, .nav-mega > a:hover::after, .main-nav a.active::after { transform: scaleX(1); }
 .main-nav a svg { transition: transform var(--dur) var(--ease-out); }
-.nav-mega { display: flex; align-items: center; height: 100%; }
-
-/* Ô tìm kiếm dạng viên thuốc (mở bảng tìm kiếm có gợi ý) */
-.header-search { gap: 10px; }
-.header-search-text { display: none; }
-@media (min-width: 1440px) {
-  .header .header-search { display: inline-flex; align-items: center; width: 210px; height: 44px; justify-content: flex-start; margin-right: var(--sp-2); padding: 0 16px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--muted); }
-  .header .header-search:hover { border-color: rgba(var(--blue-rgb), 0.5); background: var(--surface); color: var(--ink); }
-  .header-search-text { display: inline; font-size: var(--fs-sm); }
-}
+.nav-mega { display: flex; }
 
 .header-actions { display: flex; align-items: center; gap: 4px; }
 .header-login { margin-left: var(--sp-2); white-space: nowrap; }
-.cart-btn .cart-count, .wishlist-btn .cart-count { position: absolute; top: 3px; right: 1px; display: grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: var(--r-pill); background: var(--grad); color: #fff; font-size: 0.66rem; font-weight: 700; line-height: 1; box-shadow: 0 0 0 2px #fff; }
+.cart-btn .cart-count, .wishlist-btn .cart-count { position: absolute; top: 3px; right: 1px; display: grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: var(--r-pill); background: var(--blue-500); color: #fff; font-size: 0.66rem; font-weight: 700; line-height: 1; box-shadow: 0 0 0 2px #fff; }
 .cart-btn.is-bump .cart-count { animation: bump 450ms var(--ease-out); }
 .cart-btn.is-bump svg { animation: wiggle 450ms var(--ease-out); }
 @keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.45); } 100% { transform: scale(1); } }
@@ -173,12 +162,4 @@
   .logo { gap: 8px; }
   .logo-mark { width: 30px; height: 30px; }
   .logo-text { font-size: 0.95rem; }
-}
-
-/* Máy tính: logo | menu (giữa khoảng trống) | cụm icon – xếp liền nhau để menu không bao giờ đè lên ô tìm kiếm */
-@media (min-width: 1024px) {
-  .header-inner { display: flex; gap: var(--sp-4); }
-  .main-nav { margin-inline: auto; gap: 0; }
-  .main-nav > a, .nav-mega > a { padding: 0 12px; }
-  .main-nav > a::after, .nav-mega > a::after { left: 16px; right: 16px; }
 }

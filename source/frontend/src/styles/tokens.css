@@ -38,8 +38,6 @@
   --bg: #fefcfa;         /* Trắng ngà – nền chính */
   --surface: #ffffff;
   --surface-2: #f5f1ec;  /* nền khung ảnh sản phẩm, vùng phụ */
-  --media-bg: var(--surface-2);  /* khung ảnh sản phẩm (giao diện tối đặt lại thành nền sáng) */
-  --grad: var(--blue-500);  /* gradient thương hiệu (giao diện tối: tím → xanh) */
 
   /* Trạng thái */
   --sale: #e5484d;
