@@ -178,14 +178,39 @@ function Hero({ noiBat, khuyenMai, moiNhat, dangTai }) {
   );
 }
 
+/**
+ * Logo thương hiệu; chưa có logo hoặc ảnh lỗi thì hiện tên bằng chữ.
+ * Logo dạng biểu tượng (gần vuông, VD quả táo Apple) không có chữ nên hiện kèm tên cho dễ nhận ra.
+ */
+function BrandMark({ th }) {
+  const [loi, setLoi] = useState(false);
+  const [bieuTuong, setBieuTuong] = useState(false);
+  const url = duongDanAnh(th.logo);
+  if (!url || loi) return th.ten;
+  return (
+    <>
+      <img
+        className="brand-logo"
+        src={url}
+        alt={bieuTuong ? '' : th.ten}
+        loading="lazy"
+        decoding="async"
+        onLoad={(e) => setBieuTuong(e.currentTarget.naturalWidth < e.currentTarget.naturalHeight * 2)}
+        onError={() => setLoi(true)}
+      />
+      {bieuTuong && <span className="brand-logo-ten">{th.ten}</span>}
+    </>
+  );
+}
+
 function BrandStrip({ thuongHieu }) {
   if (thuongHieu.length === 0) return null;
   const nhom = (anHien) => (
     <div className="brand-group" aria-hidden={anHien || undefined}>
       {thuongHieu.map((th) => (
         anHien
-          ? <span key={th.id} className="brand-name">{th.ten}</span>
-          : <Link key={th.id} to={`/san-pham?thuongHieu=${encodeURIComponent(th.slug)}`} className="brand-name">{th.ten}</Link>
+          ? <span key={th.id} className="brand-name"><BrandMark th={th} /></span>
+          : <Link key={th.id} to={`/san-pham?thuongHieu=${encodeURIComponent(th.slug)}`} className="brand-name" title={th.ten}><BrandMark th={th} /></Link>
       ))}
     </div>
   );

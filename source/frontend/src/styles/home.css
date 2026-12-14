@@ -111,6 +111,11 @@
 .brand-group { display: flex; align-items: center; gap: clamp(40px, 6vw, 96px); padding-right: clamp(40px, 6vw, 96px); }
 .brand-name { color: var(--subtle); font-size: clamp(1.15rem, 0.9rem + 0.9vw, 1.6rem); font-weight: 800; letter-spacing: -0.03em; white-space: nowrap; transition: color var(--dur); }
 a.brand-name:hover { color: var(--ink); }
+.brand-name { display: inline-flex; align-items: center; gap: 10px; height: 44px; }
+/* Logo: cùng chiều cao, xám nhạt cho đồng bộ (multiply để nền trắng của ảnh hòa vào nền trang), rê chuột hiện màu gốc */
+.brand-logo { display: block; height: 32px; width: auto; max-width: 140px; object-fit: contain; mix-blend-mode: multiply; filter: grayscale(1); opacity: 0.55; transition: filter var(--dur), opacity var(--dur); }
+a.brand-name:hover .brand-logo { filter: none; opacity: 1; }
+.brand-logo-ten { line-height: 1; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
 /* ---------- Bento danh mục ---------- */
