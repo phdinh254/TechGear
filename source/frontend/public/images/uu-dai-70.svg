@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="Ưu đãi giảm đến 70% cho phụ kiện công nghệ">
+  <!-- Ảnh minh họa khối "Ưu đãi có hạn" trang chủ TechGear (khổ ngang, khớp khung .statement-media):
+       bảng màu đen #010002 / ngà #FEFCFA / be #E3DBD1; sản phẩm vẽ bằng nét theo bộ icon của web
+       (components/ui/Icon.jsx, khung 24×24). Nội dung dồn sang phải vì mép trái bị phủ chuyển màu nối với phần chữ. -->
+  <defs>
+    <radialGradient id="nen" cx="66%" cy="50%" r="65%">
+      <stop offset="0" stop-color="#302b2c" />
+      <stop offset="0.55" stop-color="#141112" />
+      <stop offset="1" stop-color="#010002" />
+    </radialGradient>
+    <radialGradient id="quang" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fefcfa" stop-opacity="0.15" />
+      <stop offset="1" stop-color="#fefcfa" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="be" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3ede6" />
+      <stop offset="1" stop-color="#d9cfc3" />
+    </linearGradient>
+    <pattern id="cham" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.3" fill="#fefcfa" fill-opacity="0.07" />
+    </pattern>
+    <filter id="bong" x="-30%" y="-40%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity="0.55" />
+    </filter>
+  </defs>
+
+  <rect width="960" height="520" fill="url(#nen)" />
+  <rect width="960" height="520" fill="url(#cham)" />
+
+  <!-- Chữ 70% viền mờ làm nền -->
+  <text x="660" y="352" text-anchor="middle" font-family="'Be Vietnam Pro','Segoe UI',Arial,sans-serif" font-size="250" font-weight="800"
+        letter-spacing="-12" fill="none" stroke="#fefcfa" stroke-opacity="0.12" stroke-width="2.5">70%</text>
+
+  <!-- Quầng sáng và bệ -->
+  <circle cx="650" cy="250" r="220" fill="url(#quang)" />
+  <ellipse cx="650" cy="452" rx="250" ry="28" fill="#000" fill-opacity="0.5" />
+  <ellipse cx="650" cy="442" rx="232" ry="24" fill="none" stroke="#fefcfa" stroke-opacity="0.22" stroke-width="2" />
+
+  <!-- Sản phẩm (nét ngà, theo icon của web) -->
+  <g fill="none" stroke="#fefcfa" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Củ sạc – nhỏ, phía sau bên trái -->
+    <g transform="translate(468 62) scale(4.2) rotate(-12 12 12)" stroke-width="1.35" stroke-opacity="0.7">
+      <rect x="6.5" y="7" width="11" height="12.5" rx="2.5" />
+      <path d="M9.5 7V3.5" /><path d="M14.5 7V3.5" /><path d="m12.6 10.5-2 3h2.8l-2 3" />
+    </g>
+    <!-- Tai nghe – lớn, ở giữa -->
+    <g transform="translate(535 70) scale(10)" stroke-width="0.95">
+      <path d="M4 15v-3a8 8 0 0 1 16 0v3" />
+      <rect x="3" y="14" width="4.5" height="6.5" rx="2" fill="#1d1a1b" />
+      <rect x="16.5" y="14" width="4.5" height="6.5" rx="2" fill="#1d1a1b" />
+    </g>
+    <!-- Bàn phím – trước, bên trái -->
+    <g transform="translate(440 268) scale(8) rotate(-6 12 12)" stroke-width="0.95" stroke-opacity="0.92">
+      <rect x="2.5" y="6.5" width="19" height="11" rx="2" fill="#141112" />
+      <path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M7.5 13.8h9" stroke-width="1.4" />
+    </g>
+    <!-- Chuột – trước, bên phải -->
+    <g transform="translate(700 288) scale(6) rotate(12 12 12)" stroke-width="1.2">
+      <rect x="6.5" y="3" width="11" height="18" rx="5.5" fill="#141112" />
+      <path d="M12 3v5.5" />
+    </g>
+  </g>
+
+  <!-- Thẻ giá giảm 70% – góc trên bên phải -->
+  <g transform="translate(838 178) rotate(-10)" filter="url(#bong)">
+    <path d="M-84 -46 H54 L96 0 L54 46 H-84 A14 14 0 0 1 -98 32 V-32 A14 14 0 0 1 -84 -46 Z" fill="url(#be)" />
+    <circle cx="62" cy="0" r="8" fill="#141112" />
+    <text x="-22" y="-11" text-anchor="middle" font-family="'Be Vietnam Pro','Segoe UI',Arial,sans-serif" font-size="15" font-weight="700"
+          letter-spacing="2" fill="#5c534c">GIẢM ĐẾN</text>
+    <text x="-22" y="30" text-anchor="middle" font-family="'Be Vietnam Pro','Segoe UI',Arial,sans-serif" font-size="44" font-weight="800"
+          letter-spacing="-2" fill="#010002">70%</text>
+  </g>
+
+  <!-- Lấp lánh -->
+  <g fill="#fefcfa">
+    <path transform="translate(770 40) scale(1.8)" d="M12 3.5 13.8 10l6.7 2-6.7 2L12 20.5 10.2 14 3.5 12l6.7-2z" fill-opacity="0.85" />
+    <path transform="translate(880 330) scale(1.2)" d="M12 3.5 13.8 10l6.7 2-6.7 2L12 20.5 10.2 14 3.5 12l6.7-2z" fill-opacity="0.55" />
+    <path transform="translate(440 210) scale(1)" d="M12 3.5 13.8 10l6.7 2-6.7 2L12 20.5 10.2 14 3.5 12l6.7-2z" fill-opacity="0.45" />
+    <circle cx="560" cy="40" r="3" fill-opacity="0.5" />
+    <circle cx="905" cy="440" r="2.5" fill-opacity="0.4" />
+  </g>
+</svg>

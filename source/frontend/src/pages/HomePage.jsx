@@ -301,7 +301,7 @@ function BrandBanner() {
           <Link to={LINK_KHUYEN_MAI} className="btn btn-light statement-btn">Mua sắm ngay <Icon name="arrowRight" size={18} /></Link>
         </div>
         <div className="statement-media" aria-hidden="true">
-          <img src="/images/uu-dai-tai-nghe.jpg" alt="" loading="lazy" />
+          <img src="/images/uu-dai-70.svg" alt="" loading="lazy" />
         </div>
       </div>
     </Reveal>
