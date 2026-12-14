@@ -1,0 +1,180 @@
+/* =========================================================
+   GIAO DIỆN TỐI TÍM CHO TRANG KHÁCH HÀNG (theo docs/ytuong.png)
+   Chỉ áp dụng khi trang có khung .app (Layout khách hàng) – trang quản trị
+   (.admin-shell) không có .app nên vẫn dùng bộ màu sáng trong tokens.css.
+   Đặt token trên :root để cả phần tử render ngoài .app (toast, body) cũng tối.
+   ========================================================= */
+:root:has(.app) {
+  color-scheme: dark;
+
+  /* Vùng tối hơn nền (footer, thanh thông báo, ô nổi bật) */
+  --navy-950: #040311;
+  --navy-900: #0b0920;
+  --navy-800: #14112e;
+  --navy-700: #1e1a42;
+  --navy-600: #2c2560;
+
+  /* Chủ đạo: tím */
+  --blue-700: #6d28d9;
+  --blue-600: #8b5cf6;
+  --blue-500: #7c3aed;
+  --blue-400: #a78bfa;
+  --blue-100: rgba(139, 92, 246, 0.24);
+  --blue-50: rgba(139, 92, 246, 0.14);
+  --blue-rgb: 124, 58, 237;
+  /* Nhấn: xanh dương → cyan */
+  --accent-700: #67e8f9;
+  --accent-600: #2563eb;
+  --accent-500: #3b82f6;
+  --accent-100: rgba(59, 130, 246, 0.2);
+  --accent-50: rgba(59, 130, 246, 0.12);
+  --accent-rgb: 59, 130, 246;
+
+  /* Gradient thương hiệu */
+  --grad: linear-gradient(100deg, #a855f7 0%, #6366f1 55%, #3b82f6 100%);
+  --grad-hover: linear-gradient(100deg, #b46cff 0%, #7477ff 55%, #5596ff 100%);
+  --glow: 0 10px 30px -8px rgba(139, 92, 246, 0.65);
+
+  /* Trung tính */
+  --ink: #ffffff;
+  --text: #d9d6ee;
+  --muted: #9a96b8;
+  --subtle: #6c6890;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.15);
+  --bg: #07061a;
+  --surface: #100e26;
+  --surface-2: #1a1640;
+  /* Ảnh sản phẩm thật đều nền trắng: khung ảnh giữ nền sáng */
+  --media-bg: #f3f0fa;
+
+  /* Trạng thái: sáng hơn để đọc được trên nền tối */
+  --sale: #f43f5e;
+  --sale-bg: rgba(244, 63, 94, 0.14);
+  --success: #34d399;
+  --success-bg: rgba(52, 211, 153, 0.12);
+  --warning: #fbbf24;
+  --warning-bg: rgba(251, 191, 36, 0.12);
+  --danger: #f05252;
+  --danger-bg: rgba(240, 82, 82, 0.13);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 16px 40px -14px rgba(0, 0, 0, 0.7);
+  --shadow-lg: 0 30px 70px -24px rgba(0, 0, 0, 0.8);
+  --ring: 0 0 0 3px rgba(139, 92, 246, 0.35);
+}
+
+/* Nền trang: tím than với vài quầng sáng mờ */
+:root:has(.app) body {
+  background:
+    radial-gradient(60vw 50vw at 85% -10%, rgba(124, 58, 237, 0.16), transparent 60%),
+    radial-gradient(50vw 40vw at -10% 40%, rgba(59, 130, 246, 0.08), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+:root:has(.app) ::selection { background: rgba(139, 92, 246, 0.45); color: #fff; }
+:root:has(.app) :focus-visible { outline-color: var(--blue-400); }
+
+/* ---------- Chữ & liên kết ---------- */
+:root:has(.app) .text-gradient { background-image: var(--grad); }
+:root:has(.app) .link-button,
+:root:has(.app) .link-arrow:hover { color: var(--blue-400); }
+
+/* ---------- Nút ---------- */
+:root:has(.app) .btn-primary { --btn-bg: var(--grad); }
+:root:has(.app) .btn-primary:hover:not(:disabled) { --btn-bg: var(--grad-hover); box-shadow: var(--glow); }
+:root:has(.app) .btn-outline:hover:not(:disabled) { --btn-bg: rgba(255, 255, 255, 0.06); --btn-fg: #fff; --btn-bd: var(--blue-400); }
+:root:has(.app) .btn-ghost:hover:not(:disabled) { --btn-bg: rgba(255, 255, 255, 0.06); }
+:root:has(.app) .btn-light { --btn-bg: #fff; --btn-fg: #140f33; }
+:root:has(.app) .btn-light:hover:not(:disabled) { --btn-bg: #ede9fe; }
+:root:has(.app) .btn-danger:hover:not(:disabled) { --btn-bg: #dc3b3b; }
+:root:has(.app) .icon-btn:hover { background: rgba(255, 255, 255, 0.07); }
+
+/* ---------- Form ---------- */
+:root:has(.app) input:not([type='checkbox']):not([type='radio']):not([type='file']),
+:root:has(.app) select,
+:root:has(.app) textarea { background-color: rgba(255, 255, 255, 0.03); }
+:root:has(.app) select option { background: var(--surface); color: var(--ink); }
+:root:has(.app) select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%239a96b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E"); }
+:root:has(.app) .combo-trigger { background: rgba(255, 255, 255, 0.03); }
+:root:has(.app) .combo-trigger[aria-expanded='true'],
+:root:has(.app) .combo-trigger:hover:not(:disabled),
+:root:has(.app) .combo-search input:focus { border-color: var(--blue-400); }
+:root:has(.app) .combo-pop { background: var(--surface-2); }
+
+/* ---------- Thẻ, khối ---------- */
+:root:has(.app) .panel,
+:root:has(.app) .empty-state { background: rgba(16, 14, 38, 0.72); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+:root:has(.app) .chip:hover { border-color: var(--blue-400); }
+:root:has(.app) .pagination button:hover:not(:disabled):not(.is-active) { border-color: var(--blue-400); }
+:root:has(.app) .chip.is-active,
+:root:has(.app) .pagination button.is-active { background: var(--grad); border-color: transparent; }
+
+/* ---------- Skeleton, toast ---------- */
+:root:has(.app) .skeleton::after { background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent); }
+:root:has(.app) .toast { background: #1a1640; border: 1px solid var(--line-strong); color: #fff; }
+:root:has(.app) .toast-action:hover { color: #fff; }
+
+/* ---------- Ảnh sản phẩm: khung sáng trong thẻ tối ---------- */
+:root:has(.app) .media-placeholder { background: radial-gradient(70% 70% at 50% 40%, #ffffff 0%, var(--media-bg) 70%); color: #a39fc2; }
+:root:has(.app) .media-placeholder-xl { background: none; }
+:root:has(.app) .product-card { border-color: var(--line); }
+:root:has(.app) .product-card:hover { border-color: rgba(167, 139, 250, 0.45); box-shadow: 0 24px 50px -24px rgba(124, 58, 237, 0.55); }
+:root:has(.app) .product-card-media,
+:root:has(.app) .cart-thumb,
+:root:has(.app) .summary-thumb,
+:root:has(.app) .order-thumb,
+:root:has(.app) .search-thumb,
+:root:has(.app) .pdp-stage,
+:root:has(.app) .pdp-thumbs button { background: var(--media-bg); }
+:root:has(.app) .product-card-like { background: rgba(16, 14, 38, 0.75); color: #fff; }
+:root:has(.app) .product-card-like:hover { background: #fff; }
+:root:has(.app) .product-card-add { background: var(--grad); }
+:root:has(.app) .product-card:hover .product-card-add:not(:disabled) { background: var(--grad-hover); box-shadow: var(--glow); }
+:root:has(.app) .product-card-add:disabled { background: var(--surface-2); }
+:root:has(.app) .carousel-nav button:hover:not(:disabled) { background: var(--grad); border-color: transparent; }
+
+/* ---------- Header phụ trợ ---------- */
+:root:has(.app) .avatar { background: var(--grad); color: #fff; }
+:root:has(.app) .cart-count { box-shadow: 0 0 0 2px var(--bg); }
+:root:has(.app) .dropdown,
+:root:has(.app) .mega,
+:root:has(.app) .search-panel,
+:root:has(.app) .drawer { background: #0d0b24; }
+:root:has(.app) .mega-tile:hover { border-color: var(--blue-400); }
+:root:has(.app) .mega-tile:hover .mega-tile-icon { background: var(--grad); }
+:root:has(.app) .header-scrim,
+:root:has(.app) .drawer-backdrop,
+:root:has(.app) .sheet-backdrop { background: rgba(2, 1, 10, 0.6); }
+
+/* ---------- Danh sách, chi tiết ---------- */
+:root:has(.app) .buy-bar { background: rgba(13, 11, 36, 0.94); }
+:root:has(.app) .pdp-thumbs button.is-active { border-color: var(--blue-400); box-shadow: inset 0 0 0 1px var(--blue-400); }
+:root:has(.app) .pdp-stage-arrow { background: rgba(16, 14, 38, 0.82); color: #fff; }
+:root:has(.app) .pdp-stage-arrow:hover,
+:root:has(.app) .pdp-brand:hover { background: var(--blue-500); border-color: var(--blue-500); color: #fff; }
+:root:has(.app) .pdp-review-avatar { background: var(--grad); }
+
+/* ---------- Thanh toán ---------- */
+:root:has(.app) .pay-steps-bar .is-current,
+:root:has(.app) .pay-guide li > span { background: var(--blue-500); color: #fff; }
+:root:has(.app) .pay-copy:hover { background: var(--blue-500); border-color: var(--blue-500); color: #fff; }
+:root:has(.app) .pay-qr-card { box-shadow: 0 30px 60px -40px rgba(124, 58, 237, 0.6); }
+:root:has(.app) .pay-qr-frame { box-shadow: none; }
+
+/* ---------- Trang chủ (phần không thuộc hero) ---------- */
+:root:has(.app) .bento-tile:has(.bento-img) .bento-arrow { background: #fff; color: #140f33; }
+:root:has(.app) .bento-tile:has(.bento-img) { background: var(--media-bg); color: #140f33; }
+:root:has(.app) .bento-tile:has(.bento-img) h3 { color: #140f33; }
+:root:has(.app) .bento-tile:has(.bento-img) p { color: #4b4670; }
+:root:has(.app) .bento-tile:hover .bento-arrow,
+:root:has(.app) .bento-tile:has(.bento-img):hover .bento-arrow { background: var(--grad); color: #fff; }
+:root:has(.app) .statement { background: linear-gradient(120deg, #2a1466 0%, #1a1446 100%); }
+:root:has(.app) .statement-media::before { background: linear-gradient(90deg, #2a1466 0%, rgba(42, 20, 102, 0.85) 12%, rgba(42, 20, 102, 0) 45%); }
+:root:has(.app) .reviews-nav button:hover:not(:disabled) { background: var(--grad); border-color: transparent; }
+
+@media (max-width: 1023px) {
+  :root:has(.app) .statement-media::before { background: linear-gradient(180deg, #2a1466 0%, rgba(42, 20, 102, 0) 45%); }
+}

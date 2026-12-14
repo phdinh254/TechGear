@@ -11,7 +11,7 @@ import Price, { phanTramGiam } from '../components/ui/Price.jsx';
 import Stars from '../components/ui/Stars.jsx';
 import ProductMedia from '../components/ui/ProductMedia.jsx';
 import Reveal from '../components/ui/Reveal.jsx';
-import { ProductCardSkeleton, SkeletonBlock } from '../components/ui/Skeleton.jsx';
+import { ProductCardSkeleton } from '../components/ui/Skeleton.jsx';
 import useCaiDat from '../hooks/useCaiDat.js';
 import { useDanhMuc, useThuongHieu } from '../hooks/useCatalog.js';
 import { duongDanAnh, formatTien } from '../utils/format';
@@ -21,23 +21,12 @@ const SO_SP_KHUYEN_MAI = 8;
 const SO_SP_MOI_NHAT = 10;
 
 const THOI_GIAN_TRUOT = 6000;
-const GIAO_DIEN_SLIDE = ['slide-blue', 'slide-pink', 'slide-sky', 'slide-ink'];
 
-/** Một banner phụ bên phải hero: một sản phẩm tiêu biểu cho nhóm (khuyến mãi / mới về). */
-function HeroTile({ sp, nhan, tieuDe, to, kieu }) {
-  return (
-    <Link to={to} className={`hero-tile hero-tile-${kieu}`}>
-      <div className="hero-tile-copy">
-        <span className="hero-tile-label">{nhan}</span>
-        <strong>{tieuDe}</strong>
-        <span className="hero-tile-cta">Xem ngay <Icon name="arrowRight" size={14} /></span>
-      </div>
-      {sp && <span className="hero-tile-media"><ProductMedia src={sp.anhChinh} ten={sp.ten} size="md" loading="eager" /></span>}
-    </Link>
-  );
-}
-
-function Hero({ noiBat, khuyenMai, moiNhat, dangTai }) {
+/**
+ * Hero theo ảnh ý tưởng (docs/ytuong.png): bên trái là thông điệp thương hiệu cố định,
+ * bên phải là slider sản phẩm nổi bật đặt trên bệ phát sáng, dưới cùng là dải cam kết.
+ */
+function Hero({ noiBat, dangTai }) {
   const [chon, setChon] = useState(0);
   const [tamDung, setTamDung] = useState(false);
   const caiDat = useCaiDat();
@@ -54,22 +43,36 @@ function Hero({ noiBat, khuyenMai, moiNhat, dangTai }) {
   }, [soSlide, tamDung]);
 
   const di = (buoc) => setChon((c) => (c + buoc + soSlide) % soSlide);
-  const kmDauTien = khuyenMai[0];
-  const giamMax = kmDauTien ? phanTramGiam(kmDauTien.giaBan, kmDauTien.giaGoc) : 0;
 
   const uuDiem = [
-    { icon: 'shield', tieuDe: 'Chính hãng 100%', moTa: 'Bảo hành rõ ràng' },
-    { icon: 'truck', tieuDe: nguongMienPhi > 0 ? 'Miễn phí giao hàng' : 'Giao toàn quốc', moTa: nguongMienPhi > 0 ? `Đơn từ ${formatTien(nguongMienPhi)}` : 'Theo dõi đơn trực tuyến' },
+    { icon: 'shield', tieuDe: 'Hàng chính hãng 100%', moTa: 'Bảo hành rõ ràng' },
+    { icon: 'truck', tieuDe: 'Giao hàng nhanh', moTa: nguongMienPhi > 0 ? `Miễn phí đơn từ ${formatTien(nguongMienPhi)}` : 'Toàn quốc' },
     { icon: 'refresh', tieuDe: 'Đổi trả dễ dàng', moTa: 'Khi lỗi kỹ thuật, giao sai' },
-    { icon: 'wallet', tieuDe: 'Thanh toán linh hoạt', moTa: 'COD hoặc PayOS' },
+    { icon: 'headset', tieuDe: 'Hỗ trợ 24/7', moTa: 'Tận tâm, chuyên nghiệp' },
   ];
 
   return (
     <section className="hero" aria-labelledby="hero-title">
-      <h1 id="hero-title" className="visually-hidden">TechGear – phụ kiện công nghệ chính hãng</h1>
+      <span className="hero-glow" aria-hidden="true" />
       <div className="container hero-grid">
+        <div className="hero-copy">
+          <span className="hero-kicker"><Icon name="bolt" size={16} /> Phụ kiện công nghệ cao cấp</span>
+          <h1 id="hero-title" className="hero-title">
+            <span className="hero-brand">Tech<span>Gear</span></span>
+            <span className="hero-tagline">Nâng tầm trải nghiệm công nghệ <em>của bạn</em></span>
+          </h1>
+          <p className="hero-lead">Phụ kiện chính hãng, thiết kế hiện đại, hiệu năng vượt trội cho mọi nhu cầu.</p>
+          <div className="hero-actions">
+            <Link to="/san-pham" className="btn btn-primary btn-lg"><Icon name="cart" size={20} /> Mua ngay <Icon name="arrowRight" size={18} /></Link>
+            <Link to={LINK_KHUYEN_MAI} className="hero-explore">
+              <span className="hero-explore-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg></span>
+              Khám phá ưu đãi
+            </Link>
+          </div>
+        </div>
+
         <div
-          className="hero-slider"
+          className="hero-stage"
           role="region"
           aria-roledescription="carousel"
           aria-label="Sản phẩm nổi bật"
@@ -78,97 +81,71 @@ function Hero({ noiBat, khuyenMai, moiNhat, dangTai }) {
           onFocus={() => setTamDung(true)}
           onBlur={() => setTamDung(false)}
         >
+          <span className="hero-arc" aria-hidden="true" />
+          <span className="hero-podium" aria-hidden="true" />
           {dangTai ? (
-            <SkeletonBlock height="100%" />
+            <div className="hero-slide is-active"><span className="hero-orb skeleton skeleton-dark" /></div>
           ) : soSlide === 0 ? (
-            <div className="hero-slide slide-blue is-active">
-              <div className="hero-slide-copy">
-                <span className="hero-slide-eyebrow">TechGear</span>
-                <h2>Nâng cấp mọi kết nối của bạn.</h2>
-                <Link to="/san-pham" className="btn btn-light btn-lg">Khám phá sản phẩm <Icon name="arrowRight" size={18} /></Link>
-              </div>
+            <div className="hero-slide is-active">
+              <span className="hero-orb hero-orb-empty"><Icon name="headphones" size={120} strokeWidth={1} /></span>
             </div>
           ) : (
-            <>
-              {slides.map((sp, i) => {
-                const giam = phanTramGiam(sp.giaBan, sp.giaGoc);
-                const dangChon = i === chon;
-                return (
-                  <div
-                    key={sp.id}
-                    className={`hero-slide ${GIAO_DIEN_SLIDE[i % GIAO_DIEN_SLIDE.length]}${dangChon ? ' is-active' : ''}`}
-                    role="group"
-                    aria-roledescription="slide"
-                    aria-label={`${i + 1} / ${soSlide}`}
-                    aria-hidden={!dangChon}
-                    inert={dangChon ? undefined : ''}
-                  >
-                    <div className="hero-slide-copy">
-                      <span className="hero-slide-eyebrow">{sp.tenThuongHieu || 'Nổi bật'}{giam > 0 && <em>Giảm {giam}%</em>}</span>
-                      <h2>{sp.ten}</h2>
-                      <Price giaBan={sp.giaBan} giaGoc={sp.giaGoc} size="lg" />
-                      <div className="hero-slide-actions">
-                        <Link to={`/san-pham/${sp.slug}`} className="btn btn-light btn-lg">Mua ngay <Icon name="arrowRight" size={18} /></Link>
-                        <Link to="/san-pham" className="hero-slide-link">Xem tất cả sản phẩm</Link>
-                      </div>
-                    </div>
-                    <div className="hero-slide-media">
-                      <span className="hero-slide-disc" aria-hidden="true" />
-                      <ProductMedia src={sp.anhChinh} ten={sp.ten} size="xl" loading={i === 0 ? 'eager' : 'lazy'} />
-                    </div>
-                  </div>
-                );
-              })}
-              {soSlide > 1 && (
-                <>
-                  <button type="button" className="hero-arrow hero-arrow-prev" onClick={() => di(-1)} aria-label="Slide trước">
-                    <Icon name="arrowRight" size={20} className="rotate-180" />
-                  </button>
-                  <button type="button" className="hero-arrow hero-arrow-next" onClick={() => di(1)} aria-label="Slide tiếp">
-                    <Icon name="arrowRight" size={20} />
-                  </button>
-                  <div className="hero-dots">
-                    {slides.map((sp, i) => (
-                      <button
-                        type="button"
-                        key={sp.id}
-                        className={i === chon ? 'is-active' : undefined}
-                        aria-label={`Xem slide ${i + 1}: ${sp.ten}`}
-                        aria-current={i === chon || undefined}
-                        onClick={() => setChon(i)}
-                      />
-                    ))}
-                  </div>
-                </>
-              )}
-            </>
+            slides.map((sp, i) => {
+              const giam = phanTramGiam(sp.giaBan, sp.giaGoc);
+              const dangChon = i === chon;
+              return (
+                <div
+                  key={sp.id}
+                  className={`hero-slide${dangChon ? ' is-active' : ''}`}
+                  role="group"
+                  aria-roledescription="slide"
+                  aria-label={`${i + 1} / ${soSlide}`}
+                  aria-hidden={!dangChon}
+                  inert={dangChon ? undefined : ''}
+                >
+                  <Link to={`/san-pham/${sp.slug}`} className="hero-orb" tabIndex={-1} aria-hidden="true">
+                    <ProductMedia src={sp.anhChinh} ten={sp.ten} size="xl" loading={i === 0 ? 'eager' : 'lazy'} />
+                  </Link>
+                  <Link to={`/san-pham/${sp.slug}`} className="hero-caption">
+                    <span className="hero-caption-brand">{sp.tenThuongHieu || 'Nổi bật'}{giam > 0 && <em>-{giam}%</em>}</span>
+                    <strong>{sp.ten}</strong>
+                    <Price giaBan={sp.giaBan} giaGoc={sp.giaGoc} size="md" />
+                  </Link>
+                </div>
+              );
+            })
           )}
         </div>
 
-        <div className="hero-side">
-          {dangTai ? (
-            <>
-              <div className="hero-tile skeleton" />
-              <div className="hero-tile skeleton" />
-            </>
-          ) : (
-            <>
-              <HeroTile
-                kieu="pink"
-                sp={kmDauTien}
-                nhan="Khuyến mãi"
-                tieuDe={giamMax > 0 ? `Giảm đến ${giamMax}%` : 'Ưu đãi hôm nay'}
-                to={LINK_KHUYEN_MAI}
-              />
-              <HeroTile kieu="blue" sp={moiNhat[0]} nhan="Hàng mới về" tieuDe="Sản phẩm mới nhất" to="/san-pham?sapXep=moi_nhat" />
-            </>
-          )}
-        </div>
+        {soSlide > 1 && (
+          <div className="hero-controls">
+            <div className="hero-dots">
+              {slides.map((sp, i) => (
+                <button
+                  type="button"
+                  key={sp.id}
+                  className={i === chon ? 'is-active' : undefined}
+                  aria-label={`Xem slide ${i + 1}: ${sp.ten}`}
+                  aria-current={i === chon || undefined}
+                  onClick={() => setChon(i)}
+                />
+              ))}
+            </div>
+            <div className="hero-arrows">
+              <button type="button" className="hero-arrow" onClick={() => di(-1)} aria-label="Slide trước">
+                <Icon name="chevronLeft" size={20} />
+              </button>
+              <button type="button" className="hero-arrow" onClick={() => di(1)} aria-label="Slide tiếp">
+                <Icon name="chevronRight" size={20} />
+              </button>
+            </div>
+          </div>
+        )}
 
         <ul className="hero-perks">
           {uuDiem.map((ud) => (
             <li key={ud.icon}>
-              <span className="hero-perk-icon"><Icon name={ud.icon} size={22} /></span>
+              <span className="hero-perk-icon"><Icon name={ud.icon} size={30} strokeWidth={1.6} /></span>
               <span><strong>{ud.tieuDe}</strong><small>{ud.moTa}</small></span>
             </li>
           ))}
@@ -398,7 +375,7 @@ export default function HomePage() {
 
   return (
     <div className="home">
-      <Hero noiBat={noiBat} khuyenMai={khuyenMai} moiNhat={moiNhat} dangTai={dangTai} />
+      <Hero noiBat={noiBat} dangTai={dangTai} />
       <BrandStrip thuongHieu={thuongHieu} />
 
       {loi && <div className="container section-tight"><ErrorMessage>{loi}</ErrorMessage></div>}
