@@ -8,6 +8,7 @@ import ErrorMessage from '../../components/ErrorMessage.jsx';
 import { useToast } from '../../context/ToastContext.jsx';
 import { layThongBaoLoi } from '../../api/axiosClient.js';
 import { duongDanAnh } from '../../utils/format.js';
+import Icon from '../../components/ui/Icon.jsx';
 
 const FORM_TRONG = { ten: '', logo: null, moTa: '', hienThi: true };
 
@@ -93,8 +94,8 @@ export default function ThuongHieuPage() {
     { khoa: 'nhanHienThi', tieuDe: 'Hiển thị', hienThi: (d) => <span className={`admin-badge ${d.hienThi ? 'admin-badge--success' : 'admin-badge--muted'}`}>{d.hienThi ? 'Hiển thị' : 'Ẩn'}</span> },
     { khoa: 'thaoTac', tieuDe: '', canh: 'right', hienThi: (d) => (
       <div className="admin-row-actions">
-        <button type="button" className="btn btn-outline" onClick={() => moForm(d)}>Sửa</button>
-        <button type="button" className="btn btn-outline" onClick={() => setCanXoa(d)}>Xóa</button>
+        <button type="button" className="btn btn-outline" onClick={() => moForm(d)}><Icon name="edit" size={16} /> Sửa</button>
+        <button type="button" className="btn btn-outline" onClick={() => setCanXoa(d)}><Icon name="trash" size={16} /> Xóa</button>
       </div>
     ) },
   ];
@@ -104,7 +105,7 @@ export default function ThuongHieuPage() {
       <h1>Thương hiệu</h1>
       <div className="admin-toolbar">
         <div className="admin-toolbar-grow" />
-        <button type="button" className="btn btn-primary" onClick={() => moForm(null)}>Thêm thương hiệu</button>
+        <button type="button" className="btn btn-primary" onClick={() => moForm(null)}><Icon name="plus" size={18} /> Thêm thương hiệu</button>
       </div>
       <ErrorMessage>{loiTai}</ErrorMessage>
       <DataTable cot={cot} duLieu={ds} dangTai={dangTai} trong="Chưa có thương hiệu" khoaDong="id" />

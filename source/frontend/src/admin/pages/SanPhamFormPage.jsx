@@ -10,6 +10,7 @@ import ErrorMessage from '../../components/ErrorMessage.jsx';
 import Loading from '../../components/Loading.jsx';
 import { useToast } from '../../context/ToastContext.jsx';
 import { layThongBaoLoi } from '../../api/axiosClient.js';
+import Icon from '../../components/ui/Icon.jsx';
 
 const FORM_TRONG = {
   ten: '', danhMucId: '', thuongHieuId: '', moTaNgan: '', moTa: '',
@@ -227,8 +228,8 @@ export default function SanPhamFormPage() {
     <form className="form product-form" onSubmit={luu} noValidate>
       <div className="admin-toolbar">
         <h1 className="admin-toolbar-grow">{id ? 'Sửa sản phẩm' : 'Thêm sản phẩm'}</h1>
-        {id && st.slug && <a className="btn btn-outline btn-sm" href={`/san-pham/${st.slug}`} target="_blank" rel="noreferrer">Xem trên cửa hàng</a>}
-        <Link className="btn btn-outline btn-sm" to="/admin/san-pham">← Danh sách</Link>
+        {id && st.slug && <a className="btn btn-outline btn-sm" href={`/san-pham/${st.slug}`} target="_blank" rel="noreferrer"><Icon name="externalLink" size={16} /> Xem trên cửa hàng</a>}
+        <Link className="btn btn-outline btn-sm" to="/admin/san-pham"><Icon name="chevronLeft" size={16} /> Danh sách</Link>
       </div>
       <ErrorMessage>{loiTai}</ErrorMessage>
       <ErrorMessage>{loi}</ErrorMessage>

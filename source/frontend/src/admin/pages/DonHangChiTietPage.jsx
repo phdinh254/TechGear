@@ -139,7 +139,7 @@ export default function DonHangChiTietPage() {
           <h2 className="admin-card-title">Ghi chú nội bộ</h2>
           <textarea rows={3} maxLength={500} value={ghiChuQT} onChange={(e) => setGhiChuQT(e.target.value)} placeholder="Chỉ quản trị viên thấy, VD: khách hẹn giao sau 17h" aria-label="Ghi chú nội bộ" />
           <div className="modal-actions">
-            <button type="submit" className="btn btn-primary" disabled={dangXuLy || !coGhiChuMoi}>Lưu ghi chú</button>
+            <button type="submit" className="btn btn-primary" disabled={dangXuLy || !coGhiChuMoi}><Icon name="save" size={16} /> Lưu ghi chú</button>
           </div>
         </form>
         {ct.thanhToans.length > 0 && (

@@ -9,12 +9,13 @@ import useCaiDat from '../hooks/useCaiDat.js';
 import { formatTien } from '../utils/format';
 import Icon, { iconTheoSlug } from './ui/Icon.jsx';
 import ProductMedia from './ui/ProductMedia.jsx';
+import LogoMark from './ui/LogoMark.jsx';
 
 function Logo() {
   return (
     <Link to="/" className="logo" aria-label="TechGear – Trang chủ">
       <span className="logo-mark" aria-hidden="true">
-        <svg viewBox="0 0 32 32"><path d="M8 9.5h16v3.4h-6.2V24h-3.6V12.9H8z" fill="currentColor" /><circle cx="24" cy="22" r="2.6" className="logo-dot" /></svg>
+        <LogoMark />
       </span>
       <span className="logo-text">Tech<span>Gear</span></span>
     </Link>

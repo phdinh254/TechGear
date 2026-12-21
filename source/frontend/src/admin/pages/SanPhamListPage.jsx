@@ -9,6 +9,7 @@ import Price from '../../components/ui/Price.jsx';
 import { useToast } from '../../context/ToastContext.jsx';
 import { layThongBaoLoi } from '../../api/axiosClient.js';
 import { duongDanAnh } from '../../utils/format.js';
+import Icon from '../../components/ui/Icon.jsx';
 
 const KICH_THUOC = 20;
 
@@ -140,9 +141,9 @@ export default function SanPhamListPage() {
     ) },
     { khoa: 'thaoTac', tieuDe: '', canh: 'right', hienThi: (sp) => (
       <div className="admin-row-actions">
-        <a className="btn btn-outline btn-sm" href={`/san-pham/${sp.slug}`} target="_blank" rel="noreferrer">Xem trên cửa hàng</a>
-        <Link className="btn btn-outline btn-sm" to={`/admin/san-pham/${sp.id}`}>Sửa</Link>
-        <button type="button" className="btn btn-outline btn-sm" onClick={() => setCanXoa(sp)}>Xóa</button>
+        <a className="btn btn-outline btn-sm" href={`/san-pham/${sp.slug}`} target="_blank" rel="noreferrer"><Icon name="externalLink" size={16} /> Xem trên cửa hàng</a>
+        <Link className="btn btn-outline btn-sm" to={`/admin/san-pham/${sp.id}`}><Icon name="edit" size={16} /> Sửa</Link>
+        <button type="button" className="btn btn-outline btn-sm" onClick={() => setCanXoa(sp)}><Icon name="trash" size={16} /> Xóa</button>
       </div>
     ) },
   ];
@@ -151,7 +152,7 @@ export default function SanPhamListPage() {
     <>
       <div className="admin-toolbar">
         <h1 className="admin-toolbar-grow">Sản phẩm</h1>
-        <Link className="btn btn-primary" to="/admin/san-pham/moi">+ Thêm sản phẩm</Link>
+        <Link className="btn btn-primary" to="/admin/san-pham/moi"><Icon name="plus" size={16} /> Thêm sản phẩm</Link>
       </div>
       <div className="admin-toolbar admin-filters">
         <input type="search" className="admin-filter-search" placeholder="Tìm tên hoặc SKU…" aria-label="Tìm tên hoặc SKU" value={oTim} onChange={(e) => setOTim(e.target.value)} />

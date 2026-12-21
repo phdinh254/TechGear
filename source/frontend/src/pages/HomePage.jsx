@@ -449,14 +449,14 @@ export default function HomePage() {
       {(dangTai || moiNhat.length > 0) && (
         <Reveal as="section" className="section container" aria-labelledby="mn-title">
           <SectionHead tieuDe={<span id="mn-title">Sản phẩm mới nhất</span>} to="/san-pham?sapXep=moi_nhat" />
-          <ProductCarousel sanPhams={moiNhat} dangTai={dangTai} badge="Mới" nhan="Sản phẩm mới nhất" />
+          <ProductCarousel sanPhams={moiNhat} dangTai={dangTai} badge="Mới" nhan="Sản phẩm mới nhất" dieuHuong="khong" />
         </Reveal>
       )}
 
       {(dangTai || noiBat.length > 0) && (
         <Reveal as="section" className="section container" aria-labelledby="nb-title">
           <SectionHead tieuDe={<span id="nb-title">Sản phẩm nổi bật</span>} to="/san-pham?sapXep=pho_bien" />
-          <ProductCarousel sanPhams={noiBat} dangTai={dangTai} nhan="Sản phẩm nổi bật" />
+          <ProductCarousel sanPhams={noiBat} dangTai={dangTai} nhan="Sản phẩm nổi bật" dieuHuong="khong" />
         </Reveal>
       )}
 

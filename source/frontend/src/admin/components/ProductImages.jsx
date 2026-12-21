@@ -3,6 +3,7 @@ import adminApi from '../api/adminApi.js';
 import ErrorMessage from '../../components/ErrorMessage.jsx';
 import { duongDanAnh } from '../../utils/format.js';
 import { layThongBaoLoi } from '../../api/axiosClient.js';
+import Icon from '../../components/ui/Icon.jsx';
 
 const TOI_DA = 5 * 1024 * 1024;
 
@@ -83,7 +84,7 @@ export default function ProductImages({ anhs, onChange, tuyChonGiaTris }) {
               <div className="product-image-actions">
                 <button type="button" className="icon-btn" aria-label="Chuyển ảnh sang trái" disabled={i === 0} onClick={() => doiCho(i, i - 1)}>←</button>
                 <button type="button" className="icon-btn" aria-label="Chuyển ảnh sang phải" disabled={i === anhs.length - 1} onClick={() => doiCho(i, i + 1)}>→</button>
-                <button type="button" className="btn btn-outline btn-sm" onClick={() => xoa(a.khoa)}>Xóa</button>
+                <button type="button" className="btn btn-outline btn-sm" onClick={() => xoa(a.khoa)}><Icon name="trash" size={16} /> Xóa</button>
               </div>
             </li>
           ))}

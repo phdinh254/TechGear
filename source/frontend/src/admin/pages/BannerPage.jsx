@@ -10,6 +10,7 @@ import { layThongBaoLoi } from '../../api/axiosClient.js';
 import { duongDanAnh } from '../../utils/format.js';
 import { dinhDangThoiGian } from '../../components/OrderView.jsx';
 import { sangONhap, tuONhap } from '../utils/thoiGian.js';
+import Icon from '../../components/ui/Icon.jsx';
 
 const FORM_TRONG = { tieuDe: '', hinhAnh: null, lienKet: '', thuTu: '0', hienThi: true, batDauLuc: '', ketThucLuc: '' };
 
@@ -146,8 +147,8 @@ export default function BannerPage() {
     ) },
     { khoa: 'thaoTac', tieuDe: '', canh: 'right', hienThi: (b) => (
       <div className="admin-row-actions">
-        <button type="button" className="btn btn-outline btn-sm" onClick={() => moForm(b)}>Sửa</button>
-        <button type="button" className="btn btn-outline btn-sm" onClick={() => setCanXoa(b)}>Xóa</button>
+        <button type="button" className="btn btn-outline btn-sm" onClick={() => moForm(b)}><Icon name="edit" size={16} /> Sửa</button>
+        <button type="button" className="btn btn-outline btn-sm" onClick={() => setCanXoa(b)}><Icon name="trash" size={16} /> Xóa</button>
       </div>
     ) },
   ];
@@ -156,7 +157,7 @@ export default function BannerPage() {
     <>
       <div className="admin-toolbar">
         <h1 className="admin-toolbar-grow">Banner</h1>
-        <button type="button" className="btn btn-primary" onClick={() => moForm(null)}>Thêm banner</button>
+        <button type="button" className="btn btn-primary" onClick={() => moForm(null)}><Icon name="plus" size={18} /> Thêm banner</button>
       </div>
       <p className="field-hint admin-intro">Banner hiện ở trang chủ theo thứ tự tăng dần. Ảnh nên có tỉ lệ 16:7 (VD 1600 × 700).</p>
       <ErrorMessage>{loiTai}</ErrorMessage>

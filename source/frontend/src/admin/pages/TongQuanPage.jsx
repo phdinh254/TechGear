@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import adminApi from '../api/adminApi.js';
 import ErrorMessage from '../../components/ErrorMessage.jsx';
+import Icon from '../../components/ui/Icon.jsx';
 import { layThongBaoLoi } from '../../api/axiosClient.js';
 import { formatTien } from '../../utils/format.js';
 import { NHAN_TRANG_THAI_DON } from '../utils/nhan.jsx';
@@ -110,10 +111,10 @@ export default function TongQuanPage() {
   const tyLeHuy = tongHop?.tongDon ? Math.round(((tongHop.theoTrangThai.da_huy || 0) / tongHop.tongDon) * 100) : 0;
 
   const viec = dl && [
-    { so: dl.viec.choXacNhan, nhan: 'đơn chờ xác nhận', to: '/admin/don-hang?trangThai=cho_xac_nhan' },
-    { so: dl.viec.choDuyet, nhan: 'đánh giá chờ duyệt', to: '/admin/danh-gia' },
-    { so: dl.viec.sapHet, nhan: 'biến thể sắp hết hàng', to: '/admin/ton-kho?trangThai=sap_het' },
-    { so: dl.viec.hetHang, nhan: 'biến thể đã hết hàng', to: '/admin/ton-kho?trangThai=het_hang' },
+    { icon: 'receipt', so: dl.viec.choXacNhan, nhan: 'đơn chờ xác nhận', to: '/admin/don-hang?trangThai=cho_xac_nhan' },
+    { icon: 'chat', so: dl.viec.choDuyet, nhan: 'đánh giá chờ duyệt', to: '/admin/danh-gia' },
+    { icon: 'alert', so: dl.viec.sapHet, nhan: 'biến thể sắp hết hàng', to: '/admin/ton-kho?trangThai=sap_het' },
+    { icon: 'xCircle', so: dl.viec.hetHang, nhan: 'biến thể đã hết hàng', to: '/admin/ton-kho?trangThai=het_hang' },
   ];
 
   return (
@@ -133,19 +134,20 @@ export default function TongQuanPage() {
       {viec && viec.some((v) => v.so > 0) && (
         <section className="admin-todo" aria-label="Việc cần xử lý">
           {viec.filter((v) => v.so > 0).map((v) => (
-            <Link key={v.to} to={v.to} className="admin-todo-item"><strong>{v.so}</strong> {v.nhan}</Link>
+            <Link key={v.to} to={v.to} className="admin-todo-item"><Icon name={v.icon} size={16} /><strong>{v.so}</strong> {v.nhan}</Link>
           ))}
         </section>
       )}
 
       <section className="admin-stats" aria-label={`Số liệu ${soNgay} ngày qua`}>
         {[
-          { nhan: 'Doanh thu', giaTri: tongHop && formatTien(tongHop.doanhThu), phu: `${soHoanThanh} đơn hoàn thành` },
-          { nhan: 'Tổng đơn', giaTri: tongHop?.tongDon, phu: 'Mọi trạng thái' },
-          { nhan: 'Giá trị TB / đơn', giaTri: tongHop && formatTien(giaTriTB), phu: 'Trên đơn hoàn thành' },
-          { nhan: 'Tỉ lệ hủy', giaTri: tongHop && `${tyLeHuy}%`, phu: `${tongHop?.theoTrangThai?.da_huy || 0} đơn đã hủy` },
+          { icon: 'wallet', mau: 'success', nhan: 'Doanh thu', giaTri: tongHop && formatTien(tongHop.doanhThu), phu: `${soHoanThanh} đơn hoàn thành` },
+          { icon: 'receipt', nhan: 'Tổng đơn', giaTri: tongHop?.tongDon, phu: 'Mọi trạng thái' },
+          { icon: 'trendingUp', mau: 'warning', nhan: 'Giá trị TB / đơn', giaTri: tongHop && formatTien(giaTriTB), phu: 'Trên đơn hoàn thành' },
+          { icon: 'percent', mau: 'danger', nhan: 'Tỉ lệ hủy', giaTri: tongHop && `${tyLeHuy}%`, phu: `${tongHop?.theoTrangThai?.da_huy || 0} đơn đã hủy` },
         ].map((s) => (
           <div key={s.nhan} className="admin-card admin-stat">
+            <span className={`admin-stat-icon${s.mau ? ` admin-stat-icon--${s.mau}` : ''}`} aria-hidden="true"><Icon name={s.icon} size={22} /></span>
             <span className="admin-stat-label">{s.nhan}</span>
             {dl ? <strong className="admin-stat-value">{s.giaTri}</strong> : <span className="skeleton admin-stat-skeleton" />}
             <small className="field-hint">{s.phu}</small>
@@ -155,13 +157,13 @@ export default function TongQuanPage() {
 
       <div className="admin-dash-grid">
         <section className="admin-card admin-dash-wide">
-          <h2 className="admin-card-title">Doanh thu theo ngày</h2>
+          <h2 className="admin-card-title"><Icon name="trendingUp" size={20} />Doanh thu theo ngày</h2>
           <p className="field-hint admin-card-sub">Tổng tiền đơn hoàn thành, tính theo ngày đặt</p>
           {dl ? <BieuDoDoanhThu duLieu={dl.doanhThu} /> : <div className="skeleton admin-chart-skeleton" />}
         </section>
 
         <section className="admin-card">
-          <h2 className="admin-card-title">Đơn theo trạng thái</h2>
+          <h2 className="admin-card-title"><Icon name="receipt" size={20} />Đơn theo trạng thái</h2>
           {dl ? (
             <ul className="admin-status-list">
               {Object.keys(NHAN_TRANG_THAI_DON).map((k) => (
@@ -175,7 +177,7 @@ export default function TongQuanPage() {
         </section>
 
         <section className="admin-card">
-          <h2 className="admin-card-title">Bán chạy nhất</h2>
+          <h2 className="admin-card-title"><Icon name="star" size={20} />Bán chạy nhất</h2>
           {dl && dl.banChay.length === 0 && <p className="field-hint">Chưa có đơn hoàn thành trong khoảng này.</p>}
           {dl ? (dl.banChay.length > 0 && (
             <ol className="admin-top-list">

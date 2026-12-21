@@ -3,6 +3,7 @@ import adminApi from '../api/adminApi.js';
 import ErrorMessage from '../../components/ErrorMessage.jsx';
 import { duongDanAnh } from '../../utils/format.js';
 import { layThongBaoLoi } from '../../api/axiosClient.js';
+import Icon from '../../components/ui/Icon.jsx';
 
 const TOI_DA = 5 * 1024 * 1024;
 
@@ -36,7 +37,7 @@ export default function ImageUploader({ thuMuc, giaTri, onChange }) {
           <button type="button" className="btn btn-outline" onClick={() => inputRef.current?.click()} disabled={dangTai}>
             {dangTai ? 'Đang tải...' : giaTri ? 'Đổi ảnh' : 'Chọn ảnh'}
           </button>
-          {giaTri && !dangTai && <button type="button" className="btn btn-outline" onClick={() => onChange(null)}>Xóa ảnh</button>}
+          {giaTri && !dangTai && <button type="button" className="btn btn-outline" onClick={() => onChange(null)}><Icon name="trash" size={16} /> Xóa ảnh</button>}
         </div>
       </div>
       <input ref={inputRef} type="file" accept="image/*" hidden onChange={chonFile} />

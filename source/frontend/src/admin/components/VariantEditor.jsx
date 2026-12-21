@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ghepBienThe, goiYSku, sinhToHop, skuTrung } from '../utils/bienThe.js';
 import { formatTien } from '../../utils/format.js';
+import Icon from '../../components/ui/Icon.jsx';
 
 export const TOI_DA_TUY_CHON = 3;
 export const TOI_DA_BIEN_THE = 50;
@@ -141,7 +142,7 @@ export default function VariantEditor({ tenSanPham, tuyChons, onTuyChonsChange, 
               <select aria-label="Loại tùy chọn" value={tc.loai} onChange={(e) => suaTuyChon(tc.khoa, { loai: e.target.value })}>
                 {LOAI_TUY_CHON.map((l) => <option key={l.giaTri} value={l.giaTri}>{l.nhan}</option>)}
               </select>
-              <button type="button" className="btn btn-outline btn-sm" onClick={() => xoaTuyChon(tc.khoa)}>Xóa tùy chọn</button>
+              <button type="button" className="btn btn-outline btn-sm" onClick={() => xoaTuyChon(tc.khoa)}><Icon name="trash" size={16} /> Xóa tùy chọn</button>
             </div>
             <div className="variant-values">
               {tc.giaTris.map((gt) => (
@@ -168,7 +169,7 @@ export default function VariantEditor({ tenSanPham, tuyChons, onTuyChonsChange, 
           </div>
         ))}
         <div className="admin-toolbar">
-          <button type="button" className="btn btn-outline btn-sm" onClick={themTuyChon}>+ Thêm tùy chọn</button>
+          <button type="button" className="btn btn-outline btn-sm" onClick={themTuyChon}><Icon name="plus" size={16} /> Thêm tùy chọn</button>
           <span className="field-hint">Tối đa {TOI_DA_TUY_CHON} tùy chọn, {TOI_DA_BIEN_THE} biến thể. Không có tùy chọn = một biến thể mặc định.</span>
         </div>
         {thongBao && <small className="field-error" role="alert">{thongBao}</small>}
@@ -196,7 +197,7 @@ export default function VariantEditor({ tenSanPham, tuyChons, onTuyChonsChange, 
                 <td><input type="number" min={1} aria-label="Giá gốc cho tất cả" placeholder="Giá gốc" value={apDung.giaGoc} onChange={(e) => setApDung((a) => ({ ...a, giaGoc: e.target.value }))} /></td>
                 <td />
                 <td><input type="number" min={0} aria-label="Ngưỡng cho tất cả" placeholder="Ngưỡng" value={apDung.nguongCanhBao} onChange={(e) => setApDung((a) => ({ ...a, nguongCanhBao: e.target.value }))} /></td>
-                <td><button type="button" className="btn btn-outline btn-sm" onClick={apDungTatCa}>Áp dụng</button></td>
+                <td><button type="button" className="btn btn-outline btn-sm" onClick={apDungTatCa}><Icon name="check" size={16} /> Áp dụng</button></td>
               </tr>
             )}
             {bienThes.map((b) => {

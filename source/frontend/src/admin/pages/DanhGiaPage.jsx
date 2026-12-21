@@ -9,6 +9,7 @@ import { useToast } from '../../context/ToastContext.jsx';
 import { layThongBaoLoi } from '../../api/axiosClient.js';
 import { dinhDangThoiGian } from '../../components/OrderView.jsx';
 import { Badge, NHAN_DANH_GIA } from '../utils/nhan.jsx';
+import Icon from '../../components/ui/Icon.jsx';
 
 const KICH_THUOC = 20;
 const TAB = [{ giaTri: '', nhan: 'Tất cả' }, ...Object.entries(NHAN_DANH_GIA).map(([k, v]) => ({ giaTri: k, nhan: v.nhan }))];
@@ -104,9 +105,9 @@ export default function DanhGiaPage() {
     { khoa: 'trangThai', tieuDe: 'Trạng thái', hienThi: (d) => <Badge bang={NHAN_DANH_GIA} giaTri={d.trangThai} /> },
     { khoa: 'thaoTac', tieuDe: '', canh: 'right', hienThi: (d) => (
       <div className="admin-row-actions">
-        {d.trangThai !== 'da_duyet' && <button type="button" className="btn btn-primary btn-sm" disabled={dangDoi === d.id} onClick={() => doiTrangThai(d, 'da_duyet')}>Duyệt</button>}
-        {d.trangThai !== 'da_an' && <button type="button" className="btn btn-outline btn-sm" disabled={dangDoi === d.id} onClick={() => doiTrangThai(d, 'da_an')}>Ẩn</button>}
-        <button type="button" className="btn btn-outline btn-sm" onClick={() => setCanXoa(d)}>Xóa</button>
+        {d.trangThai !== 'da_duyet' && <button type="button" className="btn btn-primary btn-sm" disabled={dangDoi === d.id} onClick={() => doiTrangThai(d, 'da_duyet')}><Icon name="check" size={16} /> Duyệt</button>}
+        {d.trangThai !== 'da_an' && <button type="button" className="btn btn-outline btn-sm" disabled={dangDoi === d.id} onClick={() => doiTrangThai(d, 'da_an')}><Icon name="eyeOff" size={16} /> Ẩn</button>}
+        <button type="button" className="btn btn-outline btn-sm" onClick={() => setCanXoa(d)}><Icon name="trash" size={16} /> Xóa</button>
       </div>
     ) },
   ];

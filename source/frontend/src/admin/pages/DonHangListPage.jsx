@@ -8,6 +8,7 @@ import { layThongBaoLoi } from '../../api/axiosClient.js';
 import { formatTien } from '../../utils/format.js';
 import { dinhDangThoiGian } from '../../components/OrderView.jsx';
 import { Badge, NHAN_PHUONG_THUC, NHAN_THANH_TOAN, NHAN_TRANG_THAI_DON } from '../utils/nhan.jsx';
+import Icon from '../../components/ui/Icon.jsx';
 
 const KICH_THUOC = 20;
 const LOC = ['tuKhoa', 'trangThai', 'trangThaiThanhToan', 'phuongThucThanhToan', 'tuNgay', 'denNgay'];
@@ -76,7 +77,7 @@ export default function DonHangListPage() {
       </div>
     ) },
     { khoa: 'trangThai', tieuDe: 'Trạng thái', hienThi: (d) => <span className={`status status-${d.trangThai}`}>{NHAN_TRANG_THAI_DON[d.trangThai]}</span> },
-    { khoa: 'thaoTac', tieuDe: '', canh: 'right', hienThi: (d) => <Link className="btn btn-outline btn-sm" to={`/admin/don-hang/${d.maDonHang}`}>Xem</Link> },
+    { khoa: 'thaoTac', tieuDe: '', canh: 'right', hienThi: (d) => <Link className="btn btn-outline btn-sm" to={`/admin/don-hang/${d.maDonHang}`}><Icon name="eye" size={16} /> Xem</Link> },
   ];
 
   return (

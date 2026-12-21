@@ -11,6 +11,7 @@ import { layThongBaoLoi } from '../../api/axiosClient.js';
 import { formatTien } from '../../utils/format.js';
 import { dinhDangThoiGian } from '../../components/OrderView.jsx';
 import { sangONhap, tuONhap } from '../utils/thoiGian.js';
+import Icon from '../../components/ui/Icon.jsx';
 
 const KICH_THUOC = 20;
 
@@ -167,8 +168,8 @@ export default function MaGiamGiaPage() {
     { khoa: 'tinhTrang', tieuDe: 'Tình trạng', hienThi: (m) => { const t = tinhTrang(m); return <span className={`admin-badge ${t.lop}`}>{t.nhan}</span>; } },
     { khoa: 'thaoTac', tieuDe: '', canh: 'right', hienThi: (m) => (
       <div className="admin-row-actions">
-        <button type="button" className="btn btn-outline btn-sm" onClick={() => moForm(m)}>Sửa</button>
-        <button type="button" className="btn btn-outline btn-sm" onClick={() => setCanXoa(m)}>Xóa</button>
+        <button type="button" className="btn btn-outline btn-sm" onClick={() => moForm(m)}><Icon name="edit" size={16} /> Sửa</button>
+        <button type="button" className="btn btn-outline btn-sm" onClick={() => setCanXoa(m)}><Icon name="trash" size={16} /> Xóa</button>
       </div>
     ) },
   ];
@@ -179,7 +180,7 @@ export default function MaGiamGiaPage() {
     <>
       <div className="admin-toolbar">
         <h1 className="admin-toolbar-grow">Mã giảm giá</h1>
-        <button type="button" className="btn btn-primary" onClick={() => moForm(null)}>Thêm mã</button>
+        <button type="button" className="btn btn-primary" onClick={() => moForm(null)}><Icon name="plus" size={18} /> Thêm mã</button>
       </div>
       <div className="admin-toolbar admin-filters">
         <input type="search" className="admin-filter-search" placeholder="Tìm mã…" aria-label="Tìm mã giảm giá" value={oTim} onChange={(e) => setOTim(e.target.value)} />
